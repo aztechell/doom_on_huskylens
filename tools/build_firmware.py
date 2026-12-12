@@ -172,11 +172,13 @@ def stage_target(sdk: Path) -> Path:
     for name in DOOM_ASSET_HEADERS:
         copy_required(ROOT / "firmware" / "assets" / name, stage / name)
 
+    options = "".join(flag + "=1 " for flag in ("HK_TIMEDEMO", "HK_ROW_REFERENCE")
+                      if os.environ.get(flag) == "1")
     (stage / "project.cmake").write_text(
         "target_compile_definitions(${PROJECT_NAME} PRIVATE "
         "HUSKYLENS=1 NORMALUNIX=1 CMAP256=1 "
         "DOOMGENERIC_RESX=320 DOOMGENERIC_RESY=200 "
-        "HK_LCD_ENABLE_SHADOW=0)\n"
+        f"{options}HK_LCD_ENABLE_SHADOW=0)\n"
         "target_include_directories(${PROJECT_NAME} PRIVATE "
         "${CMAKE_CURRENT_LIST_DIR}/doomgeneric "
         "${CMAKE_CURRENT_LIST_DIR}/doom)\n"

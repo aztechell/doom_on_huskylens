@@ -110,6 +110,10 @@ static void wad_menu_wake(size_t selected, size_t first_visible)
 
 static size_t select_wad_menu(void)
 {
+#ifdef HK_TIMEDEMO
+    // Use the first validated IWAD on the unchanged test card.
+    return 0;
+#endif
     size_t selected = 0;
     size_t first_visible = 0;
     size_t count = doom_storage_wad_count();
@@ -197,7 +201,7 @@ int main(void)
     doom_storage_result_t storage;
     size_t selected;
     char loading_label[32];
-    char *argv[5];
+    char *argv[8] = {0};
 
     hal_system_init_clocks();
     board_lcd_init_original();
@@ -224,9 +228,16 @@ int main(void)
     argv[2] = (char *)doom_storage_selected_path();
     argv[3] = "-nosound";
     argv[4] = "-nomusic";
-    if(!doom_engine_start(5, argv))
+    int argc = 5;
+#ifdef HK_TIMEDEMO
+    argv[argc++] = "-timedemo";
+    argv[argc++] = "demo1";
+#endif
+    if(!doom_engine_start(argc, argv))
         doom_platform_fatal("DOOM ENGINE START FAILED");
+#ifndef HK_TIMEDEMO
     M_StartControlPanel();
+#endif
     while(1)
         doomgeneric_Tick();
 }

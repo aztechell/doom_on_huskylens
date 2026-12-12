@@ -56,8 +56,49 @@ static uint8_t g_ok_second_press;
 static uint8_t g_backward_active;
 static uint32_t g_ok_tap_deadline_ms;
 static uint32_t g_ok_second_started_ms;
+#if defined(HK_ROW_REFERENCE) || HK_LCD_ENABLE_SHADOW
+#define ROW_OUTPUT
+#endif
+
+#ifdef HK_TIMEDEMO
+static uint64_t started, mark, render_us, copy_us, convert_us, spi_us;
+static unsigned displays, frames;
+
+void DG_RenderStart(void)
+{
+    // Skip the first display including its whole time-dependent wipe.
+    if(++displays == 2)
+        started = hal_time_us();
+    mark = hal_time_us();
+}
+
+static void charge(uint64_t *bucket)
+{
+    uint64_t now = hal_time_us();
+    if(displays >= 2)
+        *bucket += now - mark;
+    mark = now;
+}
+
+void DG_PresentStart(void) { charge(&render_us); }
+
+void DG_Report(void)
+{
+    uint64_t elapsed = hal_time_us() - started;
+    if(!frames || !elapsed)
+        return;
+    unsigned fps100 = (unsigned)(frames * 100000000ULL / elapsed);
+    printf("[DEMO1] frames=%u elapsed_us=%u fps=%u.%02u render_us=%u copy_us=%u convert_us=%u spi_us=%u\r\n",
+           frames, (unsigned)elapsed, fps100 / 100, fps100 % 100,
+           (unsigned)(render_us / frames), (unsigned)(copy_us / frames),
+           (unsigned)(convert_us / frames), (unsigned)(spi_us / frames));
+}
+#define CHARGE(x) charge(&x)
+#else
+#define CHARGE(x) ((void)0)
 static uint32_t g_frames;
 static uint32_t g_fps_started_ms;
+#endif
 static uint8_t g_initial_palette_set;
 
 static void queue_event(uint8_t pressed, uint8_t key)
@@ -333,28 +374,59 @@ void DG_Init(void)
     lcd_fill_rect(0, 0, LCD_W, DOOM_Y_OFFSET, COLOR_BLACK);
     lcd_fill_rect(0, DOOM_Y_OFFSET + DOOMGENERIC_RESY, LCD_W, DOOM_Y_OFFSET, COLOR_BLACK);
     g_last_menu_active = menuactive ? 1U : 0U;
+#ifndef HK_TIMEDEMO
     g_fps_started_ms = DG_GetTicksMs();
+#endif
     doom_platform_loading_progress(15, "INITIALIZING");
     printf("[DOOM] DG init framebuffer=%ux%u indexed\r\n", DOOMGENERIC_RESX, DOOMGENERIC_RESY);
 }
 
 void DG_DrawFrame(void)
 {
+    DG_DrawIndexed(DG_ScreenBuffer);
+}
+
+void DG_DrawIndexed(const pixel_t *pixels)
+{
+    CHARGE(copy_us);
+#ifdef ROW_OUTPUT
     uint8_t *line = lcd_line_buffer();
+#endif
     lcd_set_window(0, DOOM_Y_OFFSET, DOOMGENERIC_RESX - 1U,
                    DOOM_Y_OFFSET + DOOMGENERIC_RESY - 1U);
+#ifndef ROW_OUTPUT
+    uint16_t *line = lcd_stream_begin();
+#endif
+    CHARGE(spi_us);
     for(uint32_t y = 0; y < DOOMGENERIC_RESY; y++)
     {
-        const pixel_t *source = &DG_ScreenBuffer[y * DOOMGENERIC_RESX];
+        const pixel_t *source = &pixels[y * DOOMGENERIC_RESX];
         for(uint32_t x = 0; x < DOOMGENERIC_RESX; x++)
         {
             uint16_t color = g_palette[source[x]];
+#ifndef ROW_OUTPUT
+            line[x] = color;
+#else
             line[x * 2U] = (uint8_t)(color >> 8);
             line[x * 2U + 1U] = (uint8_t)color;
+#endif
         }
+        CHARGE(convert_us);
+#ifndef ROW_OUTPUT
+        lcd_stream_write(DOOMGENERIC_RESX);
+#else
         lcd_write_pixels(line, DOOMGENERIC_RESX * 2U);
+#endif
+        CHARGE(spi_us);
     }
-
+#ifndef ROW_OUTPUT
+    lcd_stream_end();
+#endif
+    CHARGE(spi_us);
+#ifdef HK_TIMEDEMO
+    if(displays >= 2)
+        frames++;
+#else
     g_frames++;
     uint32_t now = DG_GetTicksMs();
     if(now - g_fps_started_ms >= 5000U)
@@ -363,6 +435,7 @@ void DG_DrawFrame(void)
         g_frames = 0;
         g_fps_started_ms = now;
     }
+#endif
 }
 
 void DG_SleepMs(uint32_t ms)

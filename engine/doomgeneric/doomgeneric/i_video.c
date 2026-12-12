@@ -326,6 +326,18 @@ void I_FinishUpdate (void)
     int x_offset, y_offset, x_offset_end;
     unsigned char *line_in, *line_out;
 
+#ifdef HK_TIMEDEMO
+    DG_PresentStart();
+#endif
+#if defined(HUSKYLENS) && defined(CMAP256) && !defined(HK_ROW_REFERENCE)
+    // Borrow the engine buffer only during synchronous presentation.
+    if (fb_scaling == 1 && s_Fb.bits_per_pixel == 8 &&
+        s_Fb.xres == SCREENWIDTH && s_Fb.yres == SCREENHEIGHT)
+    {
+        DG_DrawIndexed(I_VideoBuffer);
+        return;
+    }
+#endif
     /* Offsets in case FB is bigger than DOOM */
     /* 600 = s_Fb heigt, 200 screenheight */
     /* 600 = s_Fb heigt, 200 screenheight */

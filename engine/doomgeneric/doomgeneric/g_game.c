@@ -19,6 +19,9 @@
 
 
 
+#ifdef HK_TIMEDEMO
+#include "doomgeneric.h"
+#endif
 #include <string.h>
 #include <stdlib.h>
 #include <math.h>
@@ -2252,14 +2255,19 @@ void G_TimeDemo (char* name)
  
 boolean G_CheckDemoStatus (void) 
 { 
-    int             endtime; 
 	 
     if (timingdemo) 
     { 
+#ifdef HK_TIMEDEMO
+        timingdemo = false;
+        demoplayback = false;
+        DG_Report();
+        I_Error("Timedemo complete");
+#else
         float fps;
         int realtics;
 
-	endtime = I_GetTime (); 
+	int endtime = I_GetTime ();
         realtics = endtime - starttime;
         fps = ((float) gametic * TICRATE) / realtics;
 
@@ -2269,6 +2277,7 @@ boolean G_CheckDemoStatus (void)
 
 	I_Error ("timed %i gametics in %i realtics (%f fps)",
                  gametic, realtics, fps);
+#endif
     } 
 	 
     if (demoplayback) 

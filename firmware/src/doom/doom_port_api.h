@@ -29,6 +29,12 @@ void doomgeneric_Tick(void);
 
 void DG_Init(void);
 void DG_DrawFrame(void);
+void DG_DrawIndexed(const pixel_t *pixels);
+#ifdef HK_TIMEDEMO
+void DG_RenderStart(void);
+void DG_PresentStart(void);
+void DG_Report(void);
+#endif
 void DG_SleepMs(uint32_t milliseconds);
 uint32_t DG_GetTicksMs(void);
 int DG_GetKey(int *pressed, unsigned char *key);

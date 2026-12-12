@@ -88,6 +88,43 @@ void hal_spi_fifo_set_frame_bits(uint8_t device, uint32_t bits)
     spi->ctrlr0 = ((bits - 1U) << 16) | (spi->ctrlr0 & 0x1FU);
 }
 
+void hal_spi_fifo_begin(uint8_t device, uint8_t chip_select)
+{
+    volatile spi_t *spi = hal_spi_regs(device);
+    if(!spi)
+        return;
+    hal_spi_fifo_set_tmod_tx(device);
+    spi->ssienr = 1;
+    spi->ser = 1U << chip_select;
+}
+
+void hal_spi_fifo_write16(uint8_t device, const uint16_t *pixels, size_t count)
+{
+    volatile spi_t *spi = hal_spi_regs(device);
+    if(!spi)
+        return;
+    while(count)
+    {
+        size_t room = 32U - spi->txflr;
+        if(room > count)
+            room = count;
+        count -= room;
+        while(room--)
+            spi->dr[0] = *pixels++;
+    }
+}
+
+void hal_spi_fifo_end(uint8_t device)
+{
+    volatile spi_t *spi = hal_spi_regs(device);
+    if(!spi)
+        return;
+    while((spi->sr & 0x05U) != 0x04U)
+        ;
+    spi->ser = 0;
+    spi->ssienr = 0;
+}
+
 void hal_spi_fifo_send_bytes(uint8_t device, uint8_t chip_select, const uint8_t *data, size_t len)
 {
     volatile spi_t *spi = hal_spi_regs(device);
@@ -95,10 +132,7 @@ void hal_spi_fifo_send_bytes(uint8_t device, uint8_t chip_select, const uint8_t 
     if(!spi || len == 0)
         return;
 
-    hal_spi_fifo_set_tmod_tx(device);
-    spi->ssienr = 1;
-    spi->ser = 1U << chip_select;
-
+    hal_spi_fifo_begin(device, chip_select);
     while(i < len)
     {
         size_t fifo_len = 32U - spi->txflr;
@@ -108,10 +142,7 @@ void hal_spi_fifo_send_bytes(uint8_t device, uint8_t chip_select, const uint8_t 
             spi->dr[0] = data[i++];
     }
 
-    while((spi->sr & 0x05U) != 0x04U)
-        ;
-    spi->ser = 0;
-    spi->ssienr = 0;
+    hal_spi_fifo_end(device);
 }
 
 uint8_t hal_spi_fifo_xfer_u8(uint8_t device, uint8_t out)

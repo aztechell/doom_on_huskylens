@@ -19,7 +19,7 @@
 #define HK_LCD_ENABLE_SHADOW 1
 #endif
 
-static uint8_t g_line[LCD_W * 2];
+static uint16_t g_line[LCD_W];
 #if HK_LCD_ENABLE_SHADOW
 static uint16_t g_lcd_shadow[LCD_W * LCD_H] __attribute__((aligned(4), section(".bss")));
 static uint16_t g_lcd_window_x0;
@@ -33,7 +33,27 @@ static uint8_t g_glyph_pixels[HACKYLENS_FONT_W * HACKYLENS_FONT_H * 2];
 
 uint8_t *lcd_line_buffer(void)
 {
+    return (uint8_t *)g_line;
+}
+
+// Synchronous, MSB first. The caller owns the LCD until end.
+uint16_t *lcd_stream_begin(void)
+{
+    hal_spi_fifo_set_frame_bits(LCD_SPI, 16);
+    hal_gpiohs_write(GPIOHS_LCD_DC_OR_AUX, 1);
+    hal_spi_fifo_begin(LCD_SPI, LCD_CS);
     return g_line;
+}
+
+void lcd_stream_write(size_t count)
+{
+    hal_spi_fifo_write16(LCD_SPI, g_line, count);
+}
+
+void lcd_stream_end(void)
+{
+    hal_spi_fifo_end(LCD_SPI);
+    hal_spi_fifo_set_frame_bits(LCD_SPI, 8);
 }
 
 uint16_t lcd_shadow_pixel(uint16_t x, uint16_t y)
@@ -257,13 +277,13 @@ void lcd_fill_rect(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t colo
 
     for(uint16_t i = 0; i < w; i++)
     {
-        g_line[i * 2 + 0] = color >> 8;
-        g_line[i * 2 + 1] = color & 0xFF;
+        lcd_line_buffer()[i * 2 + 0] = color >> 8;
+        lcd_line_buffer()[i * 2 + 1] = color & 0xFF;
     }
 
     lcd_set_window(x, y, x + w - 1, y + h - 1);
     for(uint16_t row = 0; row < h; row++)
-        lcd_write_pixels(g_line, w * 2);
+        lcd_write_pixels(lcd_line_buffer(), w * 2);
 }
 
 void lcd_draw_rect(uint16_t x, uint16_t y, uint16_t w, uint16_t h, uint16_t thickness, uint16_t color)
@@ -291,10 +311,10 @@ void lcd_draw_boot_logo(void)
         {
             uint8_t bit = g_hackylens_boot_logo_1bpp[y * HACKYLENS_BOOT_LOGO_ROW_BYTES + x / 8] & (0x80 >> (x & 7));
             uint16_t color = bit ? COLOR_TERM_GREEN : COLOR_BLACK;
-            g_line[x * 2 + 0] = color >> 8;
-            g_line[x * 2 + 1] = color & 0xFF;
+            lcd_line_buffer()[x * 2 + 0] = color >> 8;
+            lcd_line_buffer()[x * 2 + 1] = color & 0xFF;
         }
-        lcd_write_pixels(g_line, LCD_W * 2);
+        lcd_write_pixels(lcd_line_buffer(), LCD_W * 2);
     }
 }
 

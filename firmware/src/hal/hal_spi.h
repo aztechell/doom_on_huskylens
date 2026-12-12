@@ -13,6 +13,9 @@ void hal_spi_standard_receive(uint8_t device, uint8_t chip_select, const uint8_t
 void hal_spi_fifo_config(uint8_t device, uint32_t hz, uint8_t chip_select);
 void hal_spi_fifo_set_tmod_tx(uint8_t device);
 void hal_spi_fifo_set_frame_bits(uint8_t device, uint32_t bits);
+void hal_spi_fifo_begin(uint8_t device, uint8_t chip_select);
+void hal_spi_fifo_write16(uint8_t device, const uint16_t *pixels, size_t count);
+void hal_spi_fifo_end(uint8_t device);
 void hal_spi_fifo_send_bytes(uint8_t device, uint8_t chip_select, const uint8_t *data, size_t len);
 uint8_t hal_spi_fifo_xfer_u8(uint8_t device, uint8_t out);
 

@@ -20,6 +20,9 @@
 //
 
 
+#ifdef HK_TIMEDEMO
+#include "doomgeneric.h"
+#endif
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -414,6 +417,9 @@ void doomgeneric_Tick()
     // Update display, next frame, with current state.
     if (screenvisible)
     {
+#ifdef HK_TIMEDEMO
+        DG_RenderStart();
+#endif
         D_Display ();
     }
 }

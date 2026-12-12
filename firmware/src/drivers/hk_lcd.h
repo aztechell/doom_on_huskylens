@@ -8,6 +8,9 @@
 void lcd_init_original_sequence(void);
 void lcd_draw_boot_logo(void);
 void lcd_set_window(uint16_t x0, uint16_t y0, uint16_t x1, uint16_t y1);
+uint16_t *lcd_stream_begin(void);
+void lcd_stream_write(size_t count);
+void lcd_stream_end(void);
 void lcd_write_pixels(const uint8_t *data, size_t len);
 uint8_t *lcd_line_buffer(void);
 uint16_t lcd_shadow_pixel(uint16_t x, uint16_t y);
