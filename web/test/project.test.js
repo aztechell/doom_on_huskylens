@@ -67,3 +67,15 @@ test("Pages workflow deploys only the generated site artifact", async () => {
   assert.match(workflow, /path: _site/);
   assert.doesNotMatch(workflow, /path: \.\s*$/m);
 });
+
+test("WAD guide links back to the flasher and covers every firmware IWAD", async () => {
+  const home = await readFile(new URL("index.html", root), "utf8");
+  const guide = await readFile(new URL("wad.html", root), "utf8");
+  const storage = await readFile(new URL("../firmware/src/doom/doom_storage.c", root), "utf8");
+  assert.match(home, /href="\.\/wad\.html"/);
+  assert.match(guide, /class="back" href="\.\/"/);
+  assert.ok(guide.includes("https://freedoom.github.io/download.html"));
+  const names = [...storage.matchAll(/"\/DOOM\/([A-Z0-9]+\.WAD)"/g)];
+  assert.ok(names.length >= 6);
+  for (const [, name] of names) assert.ok(guide.toUpperCase().includes(name), name);
+});
