@@ -175,7 +175,7 @@ class PortContractTests(unittest.TestCase):
         self.assertIn("now - last_activity_us >= WAD_MENU_IDLE_SLEEP_US", target)
         self.assertIn("lights_screen_backlight_off();", target)
         self.assertIn("if(pressed)", target)
-        self.assertIn("wad_menu_wake(selected);", target)
+        self.assertIn("wad_menu_wake(selected, first_visible);", target)
 
     def test_loading_overlay_is_only_drawn_for_the_initial_palette(self):
         root = Path(__file__).resolve().parents[1]

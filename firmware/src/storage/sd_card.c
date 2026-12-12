@@ -69,9 +69,21 @@ static uint8_t sd_command(uint8_t cmd, uint32_t arg, uint8_t crc, uint8_t *extra
     return r1;
 }
 
+// Reuse adjacent FAT entries and partial WAD reads without aliasing
+// the shared sector scratch buffer. Never cache a failed transfer.
+static uint8_t last_block[SD_BLOCK_SIZE];
+static uint32_t last_lba;
+static uint8_t last_valid;
+
 uint8_t sd_read_block(uint32_t lba, uint8_t *dst)
 {
     uint32_t arg = fat32_card_is_sdhc() ? lba : lba * SD_BLOCK_SIZE;
+    if(last_valid && last_lba == lba)
+    {
+        memcpy(dst, last_block, SD_BLOCK_SIZE);
+        return 1;
+    }
+    last_valid = 0;
     uint8_t r1 = sd_command(17, arg, 0x01, NULL, 0, 0);
 
     if(r1 != 0x00)
@@ -90,6 +102,9 @@ uint8_t sd_read_block(uint32_t lba, uint8_t *dst)
             sd_spi_xfer(0xFF);
             sd_spi_xfer(0xFF);
             sd_deselect();
+            memcpy(last_block, dst, SD_BLOCK_SIZE);
+            last_lba = lba;
+            last_valid = 1;
             return 1;
         }
     }
@@ -101,6 +116,7 @@ uint8_t sd_read_block(uint32_t lba, uint8_t *dst)
 static uint8_t sd_write_block_checked(uint32_t lba, const uint8_t *src, uint8_t verify)
 {
     uint32_t arg = fat32_card_is_sdhc() ? lba : lba * SD_BLOCK_SIZE;
+    last_valid = 0;
     uint8_t r1 = sd_command(24, arg, 0x01, NULL, 0, 0);
     uint8_t response;
 
@@ -176,6 +192,7 @@ uint8_t sd_init_card(void)
     uint8_t ocr[4] = {0};
     uint8_t v2_card = 0;
 
+    last_valid = 0;
     fat32_card_reset_state();
     sd_spi_board_init(SD_INIT_CLK_HZ);
 

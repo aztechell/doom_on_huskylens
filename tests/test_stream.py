@@ -36,6 +36,7 @@ class DisplayTest(unittest.TestCase):
 #define LCD_CS 1
 #define GPIOHS_LCD_DC_OR_AUX 2
 #define CHARGE(x)
+#define poll_buttons() ((void)0)
 #define DG_GetTicksMs() 0U
 typedef uint8_t pixel_t;
 uint8_t I_VideoBuffer[64000], DG_ScreenBuffer[64000];

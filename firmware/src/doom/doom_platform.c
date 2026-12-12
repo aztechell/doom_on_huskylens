@@ -369,6 +369,32 @@ static void input_poll_once(uint32_t now)
     update_regular_keys(state, in_menu);
 }
 
+static void poll_buttons(void)
+{
+    uint32_t now = DG_GetTicksMs();
+    if(now != g_last_poll_ms)
+    {
+        g_last_poll_ms = now;
+        input_poll_once(now);
+    }
+}
+
+// Pace whole engine iterations before TryRunTics samples the clock.
+// Late frames restart the interval, without catch-up bursts.
+void doom_platform_wait_frame(void)
+{
+    static uint64_t next;
+    uint64_t now = hal_time_us();
+    while(now < next)
+    {
+        poll_buttons();
+        if(next - now > 1100U)
+            hal_sleep_ms(1);
+        now = hal_time_us();
+    }
+    next = now + 33334U;
+}
+
 void DG_Init(void)
 {
     lcd_fill_rect(0, 0, LCD_W, DOOM_Y_OFFSET, COLOR_BLACK);
@@ -400,6 +426,12 @@ void DG_DrawIndexed(const pixel_t *pixels)
     CHARGE(spi_us);
     for(uint32_t y = 0; y < DOOMGENERIC_RESY; y++)
     {
+#ifndef HK_TIMEDEMO
+        // Sample during the long synchronous LCD transfer. Queue events
+        // for I_StartTic, keeping gesture handling on the engine thread.
+        if((y & 31U) == 0)
+            poll_buttons();
+#endif
         const pixel_t *source = &pixels[y * DOOMGENERIC_RESX];
         for(uint32_t x = 0; x < DOOMGENERIC_RESX; x++)
         {
@@ -450,7 +482,6 @@ uint32_t DG_GetTicksMs(void)
 
 int DG_GetKey(int *pressed, unsigned char *key)
 {
-    uint32_t now;
     if(g_queue_read != g_queue_write)
     {
         *pressed = g_queue[g_queue_read].pressed;
@@ -459,12 +490,7 @@ int DG_GetKey(int *pressed, unsigned char *key)
         return 1;
     }
 
-    now = DG_GetTicksMs();
-    if(now != g_last_poll_ms)
-    {
-        g_last_poll_ms = now;
-        input_poll_once(now);
-    }
+    poll_buttons();
     if(g_queue_read == g_queue_write)
         return 0;
     return DG_GetKey(pressed, key);

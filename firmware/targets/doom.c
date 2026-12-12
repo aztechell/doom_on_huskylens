@@ -212,10 +212,13 @@ int main(void)
     show_loading_screen();
     doom_platform_loading_progress(5, "SCANNING SD CARD");
 
+    uint64_t start_us = hal_time_us();
     storage = doom_storage_mount_and_find();
+    printf("[LOAD] scan_ms=%u\r\n", (unsigned)((hal_time_us() - start_us) / 1000U));
     if(storage != DOOM_STORAGE_OK)
         doom_platform_fatal(doom_storage_result_text(storage));
     selected = select_wad_menu();
+    start_us = hal_time_us();
     if(!doom_storage_select_wad(selected))
         doom_platform_fatal("WAD SELECTION FAILED");
     show_loading_screen();
@@ -238,6 +241,13 @@ int main(void)
 #ifndef HK_TIMEDEMO
     M_StartControlPanel();
 #endif
+    printf("[LOAD] selected_to_first_frame_ms=%u\r\n",
+           (unsigned)((hal_time_us() - start_us) / 1000U));
     while(1)
+    {
+#ifndef HK_TIMEDEMO
+        doom_platform_wait_frame();
+#endif
         doomgeneric_Tick();
+    }
 }

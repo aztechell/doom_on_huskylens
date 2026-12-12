@@ -17,6 +17,7 @@
 //	generation of lookups, caching, retrieval by name.
 //
 
+#include <stddef.h>
 #include <stdio.h>
 
 #include "deh_main.h"
@@ -291,12 +292,23 @@ void R_GenerateComposite (int texnum)
 //
 // R_GenerateLookup
 //
+// Only the header and (for textures) column directory are needed at
+// startup. Leave pixel data to the normal on-demand lump cache.
+static void ReadPatchPart(unsigned int lump, size_t offset, void *dst, size_t len)
+{
+    int size = W_LumpLength(lump);
+    lumpinfo_t *info = &lumpinfo[lump];
+    if (size < 0 || offset > (size_t)size || len > (size_t)size - offset ||
+        W_Read(info->wad_file, info->position + offset, dst, len) != len)
+        I_Error("Invalid patch metadata in lump %u", lump);
+}
+
 void R_GenerateLookup (int texnum)
 {
     texture_t*		texture;
     byte*		patchcount;	// patchcount[texture->width]
     texpatch_t*		patch;	
-    patch_t*		realpatch;
+    patch_t header;
     int			x;
     int			x1;
     int			x2;
@@ -325,9 +337,17 @@ void R_GenerateLookup (int texnum)
 	 i<texture->patchcount;
 	 i++, patch++)
     {
-	realpatch = W_CacheLumpNum (patch->patch, PU_CACHE);
-	x1 = patch->originx;
-	x2 = x1 + SHORT(realpatch->width);
+        int *columns;
+        int width;
+        ReadPatchPart(patch->patch, 0, &header, offsetof(patch_t, columnofs));
+        width = SHORT(header.width);
+        if (width <= 0)
+            I_Error("Invalid patch width in texture %i", texnum);
+        columns = Z_Malloc(width * sizeof(*columns), PU_STATIC, NULL);
+        ReadPatchPart(patch->patch, offsetof(patch_t, columnofs),
+                      columns, width * sizeof(*columns));
+        x1 = patch->originx;
+        x2 = x1 + width;
 	
 	if (x1 < 0)
 	    x = 0;
@@ -340,8 +360,9 @@ void R_GenerateLookup (int texnum)
 	{
 	    patchcount[x]++;
 	    collump[x] = patch->patch;
-	    colofs[x] = LONG(realpatch->columnofs[x-x1])+3;
+	    colofs[x] = LONG(columns[x-x1])+3;
 	}
+        Z_Free(columns);
     }
 	
     for (x=0 ; x<texture->width ; x++)
@@ -670,7 +691,9 @@ void R_InitSpriteLumps (void)
 	if (!(i&63))
 	    printf (".");
 
-	patch = W_CacheLumpNum (firstspritelump+i, PU_CACHE);
+        patch_t header;
+        ReadPatchPart(firstspritelump+i, 0, &header, offsetof(patch_t, columnofs));
+        patch = &header;
 	spritewidth[i] = SHORT(patch->width)<<FRACBITS;
 	spriteoffset[i] = SHORT(patch->leftoffset)<<FRACBITS;
 	spritetopoffset[i] = SHORT(patch->topoffset)<<FRACBITS;
