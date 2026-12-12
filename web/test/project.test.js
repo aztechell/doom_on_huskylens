@@ -61,7 +61,8 @@ test("published flasher cannot reuse an obsolete ISP stub from browser cache", a
 test("Pages workflow deploys only the generated site artifact", async () => {
   const workflow = await readFile(new URL("../.github/workflows/pages.yml", root), "utf8");
   assert.match(workflow, /release:\s*\n\s+types: \[published, edited, deleted\]/);
-  assert.match(workflow, /if: github\.event_name != 'push'/);
+  assert.ok(workflow.includes("github.event_name != 'push' || contains(github.event.head_commit.message, '[deploy-pages]')"));
+  assert.ok(workflow.includes("github.event.workflow_run.conclusion == 'success'"));
   assert.match(workflow, /build-release-site\.mjs --output _site/);
   assert.match(workflow, /path: _site/);
   assert.doesNotMatch(workflow, /path: \.\s*$/m);

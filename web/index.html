@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Install DOOM on HuskyLens SEN0305 directly from a verified GitHub release.">
-  <meta name="theme-color" content="#120b08">
+  <meta name="theme-color" content="#111110">
   <meta name="color-scheme" content="dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
   <meta property="og:type" content="website">
@@ -20,17 +20,19 @@
   <title>DOOM on HuskyLens — Web Flasher</title>
   <link rel="icon" type="image/png" href="./assets/doom_on_huskylens_loading_320x240.png">
   <link rel="apple-touch-icon" href="./assets/doom_on_huskylens_loading_320x240.png">
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./src/app.js?v=db3ba7debd7a9a02"></script>
+  <link rel="stylesheet" href="./styles.css?v=120a">
+  <script type="module" src="./src/app.js?v=120a"></script>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#installer" data-i18n-aria-label="brand.label">
-      <span class="brand-mark" aria-hidden="true">D</span>
-      <span class="brand-copy"><strong>DOOM</strong><small>on HuskyLens</small></span>
+      <svg width="32" height="32" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M4 1h8v1h2v2h1v6h-2v2h-2v3H9v-3H8v3H7v-3H6v3H5v-3H3v-2H1V4h1V2h2ZM3 6v3h3V8h1V7H5V6ZM13 6h-2v1H9v1h1v1h3ZM7 9v2h2V9Z"/>
+      </svg>
+      <strong>DOOM <span>on HuskyLens</span></strong>
     </a>
     <div class="topbar-actions">
-      <span class="browser-badge" id="browser-badge" data-i18n="browser.checking">Checking browser…</span>
+      <a href="https://github.com/aztechell/doom_on_huskylens">GitHub ↗︎</a>
       <div class="language-switch" role="group" aria-label="Language">
         <button id="lang-en" type="button" data-language="en" aria-pressed="true">EN</button>
         <span aria-hidden="true">/</span>
@@ -40,29 +42,30 @@
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow" data-i18n="hero.kicker">Tiny console. Full adventure.</p>
-        <h1 id="hero-title" data-i18n="hero.title">Put DOOM on your HuskyLens</h1>
-        <p class="hero-lede" data-i18n="hero.copy">Pick a release, connect one cable, and flash. No SDK, terminal, or firmware file hunting.</p>
-        <ul class="hero-facts" aria-label="Compatibility">
-          <li data-i18n="hero.device">Made for HuskyLens SEN0305</li>
-          <li data-i18n="hero.browser">Desktop Chrome / Edge</li>
-          <li data-i18n="hero.wad">WAD stays on your SD card</li>
-        </ul>
-      </div>
+    <div class="guide">
       <figure class="hero-art">
-        <img src="./assets/doom_on_huskylens_loading_320x240.png" width="320" height="240" alt="DOOM on HuskyLens loading screen">
-        <figcaption>320 × 240 · K210 · standalone</figcaption>
+        <div class="screen">
+          <img src="./assets/doom_on_huskylens_loading_320x240.png" width="320" height="240" alt="DOOM on HuskyLens loading screen">
+        </div>
+        <figcaption>HUSKYLENS <span>SEN0305 / K210</span></figcaption>
       </figure>
+      <section class="next-card" aria-labelledby="next-title">
+
+      <div>
+        <h2 id="next-title" data-i18n="next.title">After flashing</h2>
+        <p data-i18n="next.copy">Put a supported WAD in /DOOM/ on a FAT32 SD card, insert it, and restart HuskyLens.</p>
+      </div>
+      <a href="https://github.com/aztechell/doom_on_huskylens#install-in-three-steps" target="_blank" rel="noreferrer">
+        <span data-i18n="next.link">Installation and controls</span><span aria-hidden="true"> ↗︎</span>
+      </a>
     </section>
 
+    </div>
     <section class="installer" id="installer" aria-labelledby="installer-title">
       <div class="section-heading">
-        <p class="eyebrow" data-i18n="steps.kicker">Three simple steps</p>
-        <h2 id="installer-title">Browser installer</h2>
+        <h1 id="installer-title" data-i18n="installer.title">Web flasher</h1>
+        <span class="browser-badge" id="browser-badge" data-i18n="browser.checking">Checking browser…</span>
       </div>
-
       <div class="install-grid">
         <div class="setup-column">
           <section class="step-card" aria-labelledby="device-title">
@@ -87,37 +90,32 @@
               <span class="step-number">02</span>
               <div>
                 <h3 id="release-title" data-i18n="release.title">Choose a version</h3>
-                <p data-i18n="release.help">Firmware comes from verified releases of this project.</p>
-              </div>
+                </div>
             </div>
-            <label class="select-label" for="release-select" data-i18n="release.version">Version</label>
+            <label class="sr" for="release-select" data-i18n="release.version">Version</label>
             <div class="select-wrap">
               <select id="release-select" disabled>
                 <option value="" data-i18n="release.loadingCatalog">Loading available releases…</option>
               </select>
             </div>
             <p class="validation is-loading" id="release-state" role="status" aria-live="polite" data-i18n="release.loadingCatalog">Loading available releases…</p>
+            <div class="metadata">
+            <details><summary data-i18n="release.details">File details</summary>
             <dl class="release-facts">
               <div><dt data-i18n="release.version">Version</dt><dd id="release-tag">—</dd></div>
               <div><dt data-i18n="release.published">Published</dt><dd id="release-published">—</dd></div>
               <div><dt data-i18n="release.size">Download</dt><dd id="release-size">—</dd></div>
               <div class="hash-row"><dt data-i18n="release.sha">SHA-256</dt><dd id="release-hash">—</dd></div>
-            </dl>
+            </dl></details>
             <a class="release-link" id="release-link" href="https://github.com/aztechell/doom_on_huskylens/releases" target="_blank" rel="noreferrer" hidden>
-              <span data-i18n="release.notes">Release notes</span><span aria-hidden="true">↗</span>
-            </a>
+              <span data-i18n="release.notes">Release notes</span><span aria-hidden="true"> ↗︎</span>
+            </a></div>
           </section>
         </div>
 
         <section class="operation-card" aria-labelledby="action-title">
-          <div class="step-heading">
-            <span class="step-number">03</span>
-            <div>
-              <h3 id="action-title" data-i18n="action.title">Flash and play</h3>
-              <p data-i18n="action.help">Review the warning, start flashing, and keep the cable connected until completion.</p>
-            </div>
-          </div>
-
+          <h2 class="sr" id="action-title" data-i18n="action.title">Flash and play</h2>
+          <div id="progress" hidden>
           <div class="progress-heading">
             <strong id="progress-stage" role="status" aria-live="polite" data-i18n="stage.ready">Ready</strong>
             <span id="progress-value">0%</span>
@@ -142,11 +140,12 @@
               <span><strong data-i18n="stages.done">Done</strong><small data-i18n="stages.doneHelp">Restart HuskyLens</small></span>
             </li>
           </ol>
+          </div>
 
           <div class="action-zone">
             <label class="consent-row">
               <input id="consent" type="checkbox" disabled>
-              <span class="custom-check" aria-hidden="true"></span>
+
               <span data-i18n="action.consent">I understand this replaces the current HuskyLens firmware.</span>
             </label>
             <div class="action-buttons">
@@ -159,17 +158,6 @@
           </div>
         </section>
       </div>
-    </section>
-
-    <section class="next-card" aria-labelledby="next-title">
-      <div class="next-icon" aria-hidden="true">SD</div>
-      <div>
-        <h2 id="next-title" data-i18n="next.title">After flashing</h2>
-        <p data-i18n="next.copy">Put a supported WAD in /DOOM/ on a FAT32 SD card, insert it, and restart HuskyLens.</p>
-      </div>
-      <a href="https://github.com/aztechell/doom_on_huskylens#install-in-three-steps" target="_blank" rel="noreferrer">
-        <span data-i18n="next.link">Installation and controls</span><span aria-hidden="true">↗</span>
-      </a>
     </section>
 
     <details class="log-panel" id="log-panel">

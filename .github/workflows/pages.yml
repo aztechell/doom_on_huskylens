@@ -8,6 +8,10 @@ on:
       - ".github/workflows/pages.yml"
   release:
     types: [published, edited, deleted]
+  workflow_run:
+    workflows: ["Build and publish firmware release"]
+    branches: [main]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -33,9 +37,10 @@ jobs:
         run: npm --prefix web test
 
   deploy:
-    # Pages keys deployments by source SHA. A push deployment would prevent the
-    # later release event for the same commit from replacing its catalog.
-    if: github.event_name != 'push'
+    # Reserve release commits for the verified catalog. Site-only pushes opt in.
+    if: >-
+      (github.event_name != 'push' || contains(github.event.head_commit.message, '[deploy-pages]')) &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     needs: test
     runs-on: ubuntu-latest
     environment:

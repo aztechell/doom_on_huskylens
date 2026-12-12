@@ -15,14 +15,9 @@ const translations = {
     "brand.label": "DOOM on HuskyLens, open flasher",
     "browser.checking": "Checking browser…",
     "browser.ready": "Web Serial ready",
-    "browser.unsupported": "Chrome or Edge required",
-    "hero.kicker": "Tiny console. Full adventure.",
-    "hero.title": "Put DOOM on your HuskyLens",
-    "hero.copy": "Pick a release, connect one cable, and flash. No SDK, terminal, or firmware file hunting.",
-    "hero.device": "Made for HuskyLens SEN0305",
-    "hero.browser": "Desktop Chrome / Edge",
-    "hero.wad": "WAD stays on your SD card",
-    "steps.kicker": "Three simple steps",
+    "browser.unsupported": "Use desktop Chrome or Edge",
+    "installer.title": "Web flasher",
+    "release.details": "File details",
     "device.title": "Connect HuskyLens",
     "device.help": "Plug it into this computer over USB, then choose its serial port.",
     "device.none": "No device selected",
@@ -94,20 +89,15 @@ const translations = {
     "brand.label": "DOOM on HuskyLens, к загрузчику",
     "browser.checking": "Проверка браузера…",
     "browser.ready": "Web Serial готов",
-    "browser.unsupported": "Нужен Chrome или Edge",
-    "hero.kicker": "Маленькая консоль. Большое приключение.",
-    "hero.title": "Установите DOOM на HuskyLens",
-    "hero.copy": "Выберите релиз, подключите один кабель и прошейте. Без SDK, терминала и поиска файла прошивки.",
-    "hero.device": "Для HuskyLens SEN0305",
-    "hero.browser": "Chrome / Edge на компьютере",
-    "hero.wad": "WAD остаётся на SD-карте",
-    "steps.kicker": "Три простых шага",
+    "browser.unsupported": "Откройте в Chrome или Edge на ПК",
+    "installer.title": "Прошивка",
+    "release.details": "О файле",
     "device.title": "Подключите HuskyLens",
-    "device.help": "Соедините устройство с компьютером по USB и выберите его serial-порт.",
+    "device.help": "Подключите модуль по USB и выберите его порт.",
     "device.none": "Устройство не выбрано",
     "device.waiting": "Ожидание разрешения",
-    "device.select": "Выбрать устройство",
-    "device.selectAnother": "Сменить устройство",
+    "device.select": "Выбрать порт",
+    "device.selectAnother": "Сменить порт",
     "release.title": "Выберите версию",
     "release.help": "Прошивка загружается из проверенных релизов и не затрагивает защищённую область настроек.",
     "release.loadingCatalog": "Загрузка доступных релизов…",
@@ -304,7 +294,7 @@ function renderDeviceState() {
 
 function releaseLabel(release) {
   const channel = t(release.prerelease ? "release.prerelease" : "release.stable");
-  return `${release.name || release.tag} · ${channel}`;
+  return `${release.tag} · ${channel}`;
 }
 
 function renderReleaseOptions() {
@@ -366,6 +356,7 @@ function renderStatus() {
 }
 
 function setStatus(stage, overall, current = null, total = null) {
+  document.querySelector("#progress").hidden = false;
   state.currentStage = stage;
   state.overall = Math.max(0, Math.min(1, overall));
   state.writeCurrent = stage === "write" ? current : null;
@@ -379,7 +370,7 @@ function updateActions() {
   elements.flashButton.disabled = !ready || state.flashing || state.loadingFirmware;
   elements.connectButton.disabled = state.flashing || !state.supported;
   elements.releaseSelect.disabled = state.flashing || !state.catalog.length;
-  elements.consent.disabled = state.flashing || state.loadingFirmware || !state.firmware;
+  elements.consent.disabled = !state.supported || state.flashing || state.loadingFirmware || !state.firmware;
   elements.cancelButton.hidden = !state.flashing;
 }
 
@@ -526,7 +517,7 @@ async function startFlash() {
 
 async function initialize() {
   state.supported = "serial" in navigator && window.isSecureContext;
-  setLanguage("en", { announce: false });
+  setLanguage(navigator.language.startsWith("ru") ? "ru" : "en", { announce: false });
   renderStatus();
   updateActions();
   if (!state.supported) log(t("log.webSerialUnavailable"), "error");
