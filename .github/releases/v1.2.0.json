@@ -1,0 +1,6 @@
+{
+  "version": "1.2.0",
+  "tag": "v1.2.0",
+  "title": "DOOM on HuskyLens v1.2.0",
+  "body": "## What's new\n\n- Stream each 320\u00d7200 frame to the LCD in one RGB565 transfer and skip the redundant framebuffer copy at native resolution.\n- Cap normal gameplay at 30 FPS while preserving the engine's 35 Hz simulation. Sample buttons during display transfers and between frames.\n- Speed up WAD scanning and startup with cached SD reads and on-demand loading of sprite and texture data.\n- Check SD data CRCs, allow slower cards more time to respond and retry at 4 MHz on read errors. Use single-block reads on SDSC cards and allow multi-block reads on SDHC cards.\n\n## Installation\n\nUse the [web installer](https://aztechell.github.io/doom_on_huskylens/) or the attached `doom_huskylens.bin` for HuskyLens SEN0305 (K210). Place your own compatible IWAD in `/DOOM/` on a FAT32 microSD card. Game data is not included. See the [installation guide](https://github.com/aztechell/doom_on_huskylens/blob/v1.2.0/README.md) for supported files."
+}
