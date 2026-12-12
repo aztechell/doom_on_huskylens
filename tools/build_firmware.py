@@ -172,7 +172,7 @@ def stage_target(sdk: Path) -> Path:
     for name in DOOM_ASSET_HEADERS:
         copy_required(ROOT / "firmware" / "assets" / name, stage / name)
 
-    options = "".join(flag + "=1 " for flag in ("HK_TIMEDEMO", "HK_ROW_REFERENCE")
+    options = "".join(flag + "=1 " for flag in ("HK_TIMEDEMO", "HK_ROW_REFERENCE", "HK_SD_TRACE", "HK_AUTO_WAD")
                       if os.environ.get(flag) == "1")
     (stage / "project.cmake").write_text(
         "target_compile_definitions(${PROJECT_NAME} PRIVATE "

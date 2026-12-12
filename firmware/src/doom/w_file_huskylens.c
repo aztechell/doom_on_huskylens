@@ -113,9 +113,22 @@ static size_t huskylens_read(wad_file_t *wad, unsigned int offset,
         if(take > buffer_len)
             take = buffer_len;
         lba = fat_cluster_lba(file->clusters[cluster_index]) + sector_index;
-        if(!sd_read_block(lba, sector))
-            break;
-        memcpy(destination, &sector[sector_offset], take);
+        if(!sector_offset && buffer_len >= 2U * SD_BLOCK_SIZE)
+        {
+            size_t n = buffer_len / SD_BLOCK_SIZE;
+            size_t left = (cluster_size - in_cluster) / SD_BLOCK_SIZE;
+            if(n > left) n = left;
+            if(n > 8U) n = 8U;
+            if(!sd_read_blocks(lba, destination, n))
+                break;
+            take = n * SD_BLOCK_SIZE;
+        }
+        else
+        {
+            if(!sd_read_block(lba, sector))
+                break;
+            memcpy(destination, &sector[sector_offset], take);
+        }
         destination += take;
         offset += (unsigned int)take;
         buffer_len -= take;

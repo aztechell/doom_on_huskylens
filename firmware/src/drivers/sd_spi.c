@@ -37,3 +37,8 @@ void sd_spi_board_init(uint32_t init_hz)
     sd_spi_cs_high();
     sd_spi_config(init_hz);
 }
+
+uint8_t sd_spi_read512(uint8_t *dst)
+{
+    return hal_spi_fifo_read_ff(SD_SPI, dst, 512U);
+}

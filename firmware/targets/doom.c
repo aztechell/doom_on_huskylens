@@ -11,6 +11,7 @@
 #include "doom/doom_platform.h"
 #include "doom/doom_storage.h"
 #include "drivers/hk_input.h"
+#include "drivers/hk_sd.h"
 #include "drivers/hk_lcd.h"
 #include "drivers/hk_lights.h"
 #include "hal/hal_system.h"
@@ -110,7 +111,7 @@ static void wad_menu_wake(size_t selected, size_t first_visible)
 
 static size_t select_wad_menu(void)
 {
-#ifdef HK_TIMEDEMO
+#if defined(HK_TIMEDEMO) || defined(HK_SD_TRACE) || defined(HK_AUTO_WAD)
     // Use the first validated IWAD on the unchanged test card.
     return 0;
 #endif
@@ -218,6 +219,9 @@ int main(void)
     if(storage != DOOM_STORAGE_OK)
         doom_platform_fatal(doom_storage_result_text(storage));
     selected = select_wad_menu();
+#ifdef HK_SD_TRACE
+    sd_trace_split();
+#endif
     start_us = hal_time_us();
     if(!doom_storage_select_wad(selected))
         doom_platform_fatal("WAD SELECTION FAILED");
@@ -243,6 +247,9 @@ int main(void)
 #endif
     printf("[LOAD] selected_to_first_frame_ms=%u\r\n",
            (unsigned)((hal_time_us() - start_us) / 1000U));
+#ifdef HK_SD_TRACE
+    sd_trace_run();
+#endif
     while(1)
     {
 #ifndef HK_TIMEDEMO

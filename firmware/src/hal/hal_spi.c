@@ -158,3 +158,29 @@ uint8_t hal_spi_fifo_xfer_u8(uint8_t device, uint8_t out)
         ;
     return (uint8_t)spi->dr[0];
 }
+
+// Full duplex, at most 16 outstanding bytes in the 32-entry RX FIFO.
+uint8_t hal_spi_fifo_read_ff(uint8_t device, uint8_t *dst, size_t count)
+{
+    volatile spi_t *spi = hal_spi_regs(device);
+    size_t sent = 0, received = 0;
+    unsigned idle = 0;
+    if(!spi)
+        return 0;
+    while(received < count)
+    {
+        while(sent < count && sent - received < 16U)
+        {
+            spi->dr[0] = 0xff;
+            ++sent;
+        }
+        uint32_t ready = spi->rxflr;
+        if(ready > sent - received || ++idle > 100000U)
+            return 0;
+        if(ready)
+            idle = 0;
+        while(ready--)
+            dst[received++] = (uint8_t)spi->dr[0];
+    }
+    return 1;
+}
