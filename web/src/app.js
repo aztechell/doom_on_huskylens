@@ -62,6 +62,7 @@ const translations = {
     "stages.doneHelp": "Restart HuskyLens",
     "next.title": "After flashing",
     "next.copy": "Put a supported WAD in /DOOM/ on a FAT32 SD card, insert it, and restart HuskyLens.",
+    "next.wad": "Where to get WADs and how to copy them ↗︎",
     "next.link": "Installation and controls",
     "log.title": "Technical log",
     "log.expand": "Show",
@@ -136,6 +137,7 @@ const translations = {
     "stages.doneHelp": "Перезапуск HuskyLens",
     "next.title": "После прошивки",
     "next.copy": "Запишите поддерживаемый WAD в /DOOM/ на FAT32 SD-карте, вставьте её и перезапустите HuskyLens.",
+    "next.wad": "Где взять WAD и куда скопировать ↗︎",
     "next.link": "Установка и управление",
     "log.title": "Технический журнал",
     "log.expand": "Показать",
@@ -231,6 +233,7 @@ function setLanguage(language, { announce = true } = {}) {
   state.language = language === "ru" ? "ru" : "en";
   setProtocolLanguage(state.language);
   document.documentElement.lang = state.language;
+  document.querySelector("#wad-guide").href = "./wad.html?lang=" + state.language;
   for (const element of document.querySelectorAll("[data-i18n]")) {
     element.textContent = t(element.dataset.i18n);
   }
@@ -517,7 +520,8 @@ async function startFlash() {
 
 async function initialize() {
   state.supported = "serial" in navigator && window.isSecureContext;
-  setLanguage(navigator.language.startsWith("ru") ? "ru" : "en", { announce: false });
+  const requested = new URLSearchParams(location.search).get("lang");
+  setLanguage(requested || (navigator.language.startsWith("ru") ? "ru" : "en"), { announce: false });
   renderStatus();
   updateActions();
   if (!state.supported) log(t("log.webSerialUnavailable"), "error");

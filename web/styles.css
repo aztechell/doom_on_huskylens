@@ -120,3 +120,19 @@ time {color:var(--muted); margin-right:10px}
   .topbar-actions {font-size:13px}
   .step-card {margin-top:14px; padding-top:14px}
 }
+
+html[lang=en] .wad [lang=ru], html[lang=ru] .wad [lang=en] {display:none}
+.wad {display:block; max-width:720px; margin:36px auto 72px; font-size:17px; line-height:1.6}
+.wad h1 {margin-top:24px}
+.wad h2 {font-size:25px}
+.wad h2 span {font:16px var(--mono); color:var(--gold)}
+.wad section {margin-top:28px; padding-top:20px; border-top:1px solid var(--line)}
+.wad p {margin:14px 0; color:#cfccc6}
+.wad strong,.wad code {color:#fff}
+.wad nav,.wad dl div {display:flex; flex-wrap:wrap; justify-content:start; gap:6px 22px}
+.wad a:not(.button) {color:var(--gold); font-weight:bold}
+.wad a:hover {text-decoration:underline}
+.wad .button {flex:none; font-size:16px; padding:10px 16px}
+.wad dl,.wad pre {padding:16px; background:#21211f; font:15px/1.7 var(--mono)}
+.wad dt {min-width:185px; color:var(--muted)}
+.wad pre {border-left:3px solid var(--gold)}

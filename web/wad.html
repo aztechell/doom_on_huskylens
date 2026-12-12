@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WAD · DOOM on HuskyLens</title>
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+  <link rel="stylesheet" href="./styles.css?v=120b">
+  <script type="module" src="./src/wad.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <svg width="32" height="32" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M4 1h8v1h2v2h1v6h-2v2h-2v3H9v-3H8v3H7v-3H6v3H5v-3H3v-2H1V4h1V2h2ZM3 6v3h3V8h1V7H5V6ZM13 6h-2v1H9v1h1v1h3ZM7 9v2h2V9Z"/>
+      </svg>
+      <strong>DOOM <span>on HuskyLens</span></strong>
+    </a>
+    <div class="topbar-actions">
+      <a href="https://github.com/aztechell/doom_on_huskylens">GitHub ↗︎</a>
+      <div class="language-switch" role="group" aria-label="Language">
+        <button id="lang-en" type="button" data-language="en" aria-pressed="true">EN</button>
+        <span aria-hidden="true">/</span>
+        <button id="lang-ru" type="button" data-language="ru" aria-pressed="false">RU</button>
+      </div>
+    </div>
+  </header>
+  <main class="wad">
+    <a class="back" href="./"><span lang="ru">← К прошивке</span><span lang="en">← Back to flasher</span></a>
+    <h1 lang="ru">Где взять WAD и куда его скопировать</h1>
+    <h1 lang="en">Where to get a WAD and how to install it</h1>
+    <p lang="ru">В прошивке есть движок. Для запуска нужен ещё один файл с уровнями и графикой (IWAD). Выберите один из двух вариантов.</p>
+    <p lang="en">The firmware includes the engine. You also need a game data file (IWAD) with maps and graphics. Pick either source below.</p>
+    <section>
+      <h2>Freedoom <span lang="ru">бесплатно</span><span lang="en">free</span></h2>
+      <p lang="ru">Скачайте и распакуйте ZIP. Для Phase 1 возьмите <code>freedoom1.wad</code>, для Phase 2 — <code>freedoom2.wad</code>. Можно скопировать оба.</p>
+      <p lang="en">Download and unzip the archive. Use <code>freedoom1.wad</code> for Phase 1 or <code>freedoom2.wad</code> for Phase 2. You can copy both.</p>
+      <nav>
+        <a class="button button-primary" href="https://github.com/freedoom/freedoom/releases/download/v0.13.0/freedoom-0.13.0.zip">↓ Phase 1 + 2 · ZIP</a>
+        <a href="https://freedoom.github.io/download.html">Freedoom ↗︎</a>
+      </nav>
+    </section>
+    <section>
+      <h2>DOOM <span>Steam</span></h2>
+      <p lang="ru">В библиотеке Steam нажмите правой кнопкой на установленную игру → <strong>Управление → Просмотреть локальные файлы</strong>. Откройте папку <code>base</code>. Путь зависит от библиотеки и издания. Вот примеры для классических версий.</p>
+      <p lang="en">In your Steam library, right-click the installed game → <strong>Manage → Browse local files</strong>. Open <code>base</code>. Paths depend on your library and edition. These are examples for classic releases.</p>
+      <dl>
+        <div><dt>Ultimate Doom/base/</dt><dd>DOOM.WAD</dd></div>
+        <div><dt>Doom 2/base/</dt><dd>DOOM2.WAD</dd></div>
+        <div><dt>Final Doom/base/</dt><dd>TNT.WAD · PLUTONIA.WAD</dd></div>
+      </dl>
+      <p lang="ru">Если папки отличаются, ищите нужное имя внутри <code>base</code>, включая подпапки. Файлы из <code>rerelease</code> нового DOOM + DOOM II могут вызвать <code>Bad V_DrawPatch</code>. В этом случае используйте классический IWAD или Freedoom.</p>
+      <p lang="en">If the layout differs, search inside <code>base</code>, including subfolders. Files from the new DOOM + DOOM II <code>rerelease</code> folder may cause <code>Bad V_DrawPatch</code>. Use a classic IWAD or Freedoom instead.</p>
+      <a href="https://store.steampowered.com/app/2280/">DOOM + DOOM II · Steam ↗︎</a>
+    </section>
+    <section>
+      <h2>microSD <span>FAT32</span></h2>
+      <p lang="ru">Через кардридер откройте карту на компьютере. Создайте в корне папку <code>DOOM</code>. Скопируйте туда хотя бы один распакованный файл из списка выше без дополнительных папок. Так выглядит карта на диске E.</p>
+      <p lang="en">Open the card on your computer using a card reader. Create a <code>DOOM</code> folder at the root. Copy at least one extracted WAD directly into it. Here’s an example for drive E.</p>
+      <pre>E:/
+└── DOOM/
+    └── FREEDOOM1.WAD</pre>
+      <p lang="ru">Безопасно извлеките карту, вставьте её в выключенный HuskyLens и включите питание. Выберите игру в меню. Чтобы добавить другую игру, достаточно скопировать её WAD в <code>/DOOM/</code>. Повторно прошивать устройство не нужно.</p>
+      <p lang="en">Safely eject the card, insert it with HuskyLens powered off, then switch it on and select a game. To add another game, copy its WAD into <code>/DOOM/</code>. No need to flash again.</p>
+      <a class="back" href="./"><span lang="ru">← К прошивке</span><span lang="en">← Back to flasher</span></a>
+    </section>
+  </main>
+</body>
+</html>
