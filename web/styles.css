@@ -145,3 +145,25 @@ html[lang=en] .wad [lang=ru], html[lang=ru] .wad [lang=en] {display:none}
 @media(max-width:540px) {
   #controls dl div {grid-template-columns:1fr; gap:2px}
 }
+
+html[lang=en] .topbar [lang=ru], html[lang=ru] .topbar [lang=en],
+#menu-toggle,.mobile-git {display:none}
+#sections {font-size:15px; font-weight:bold; gap:clamp(12px,2vw,28px)}
+#sections > * {padding:10px 0; border-bottom:2px solid transparent}
+#sections [aria-current] {color:var(--gold); border-color:currentColor}
+.wad > section:first-child {border:0; padding:0}
+.diagram {display:block; width:min(100%,490px); margin:28px auto; color:var(--gold); fill:currentColor; font:bold 21px var(--mono); text-anchor:middle}
+@media(max-width:1020px) {
+  .topbar {height:auto; min-height:68px; flex-wrap:wrap; gap:6px; padding:10px 0}
+  .topbar-actions a {display:none}
+  #menu-toggle {display:block; margin-left:auto; font-weight:bold; padding:12px 5px}
+  #sections {display:none; order:4; width:100%; padding-bottom:12px}
+  #sections.expanded {display:grid; grid-template-columns:1fr 1fr; gap:4px 12px; font-size:14px}
+  .mobile-git {display:block}
+}
+@media(max-width:400px) {
+  .brand {font-size:15px}
+  .brand svg {width:21px}
+  #menu-toggle {font-size:13px}
+  .language-switch button {padding-inline:1px}
+}

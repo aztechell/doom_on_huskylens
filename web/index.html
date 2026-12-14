@@ -20,8 +20,8 @@
   <title>DOOM on HuskyLens — Web Flasher</title>
   <link rel="icon" type="image/png" href="./assets/doom_on_huskylens_loading_320x240.png">
   <link rel="apple-touch-icon" href="./assets/doom_on_huskylens_loading_320x240.png">
-  <link rel="stylesheet" href="./styles.css?v=120c">
-  <script type="module" src="./src/app.js?v=120c"></script>
+  <link rel="stylesheet" href="./styles.css?v=130a">
+  <script type="module" src="./src/app.js?v=130a"></script>
 </head>
 <body>
   <header class="topbar">
@@ -31,6 +31,14 @@
       </svg>
       <strong>DOOM <span>on HuskyLens</span></strong>
     </a>
+    <button type="button" id="menu-toggle" aria-controls="sections" aria-expanded="false"><span lang="ru">Меню</span><span lang="en">Menu</span> ☰</button>
+    <nav id="sections">
+      <span aria-current="page"><span lang="en">Flash</span><span lang="ru">Прошивка</span></span>
+      <a data-page href="./wad.html"><span lang="en">Games</span><span lang="ru">Игры</span></a>
+      <a data-page href="./controls.html"><span lang="en">Controls</span><span lang="ru">Управление</span></a>
+      <a data-page href="./restore.html"><span lang="en">Recovery</span><span lang="ru">Восстановление</span></a>
+      <a class="mobile-git" href="https://github.com/aztechell/doom_on_huskylens">GitHub ↗︎</a>
+    </nav>
     <div class="topbar-actions">
       <a href="https://github.com/aztechell/doom_on_huskylens">GitHub ↗︎</a>
       <div class="language-switch" role="group" aria-label="Language">
@@ -55,12 +63,7 @@
         <h2 id="next-title" data-i18n="next.title">After flashing</h2>
         <p data-i18n="next.copy">Put a supported WAD in /DOOM/ on a FAT32 SD card, insert it, and restart HuskyLens.</p>
       </div>
-      <a id="wad-guide" href="./wad.html" target="_blank" rel="noopener" data-i18n="next.wad">Where to get WADs and how to copy them ↗︎</a>
-      <a id="install-guide" href="./install.html" target="_blank" rel="noreferrer">
-        <span data-i18n="next.link">Installation and controls</span><span aria-hidden="true"> ↗︎</span>
-      </a>
-      <a id="restore-guide" href="./install.html#restore" target="_blank" rel="noopener" data-i18n="next.restore">Restore original firmware ↗︎</a>
-    </section>
+</section>
 
     </div>
     <section class="installer" id="installer" aria-labelledby="installer-title">

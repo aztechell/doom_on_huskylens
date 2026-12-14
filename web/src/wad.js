@@ -1,15 +1,13 @@
+import { localizeMenu } from "./navigation.js";
 function setLanguage(language) {
   const lang = language === "ru" ? "ru" : "en";
   document.documentElement.lang = lang;
   for (const button of document.querySelectorAll("[data-language]")) {
     button.setAttribute("aria-pressed", String(button.dataset.language === lang));
   }
-  for (const link of document.querySelectorAll('a.brand, a.back')) {
-    link.href = "./?lang=" + lang;
-  }
-  const games = document.querySelector("a.games");
-  if (games) games.href = "./wad.html?lang=" + lang;
-  history.replaceState(null, "", "?lang=" + lang + location.hash);
+  localizeMenu(lang);
+  document.title = document.querySelector('h1[lang="' + lang + '"]').textContent + " · DOOM on HuskyLens";
+
 }
 
 for (const button of document.querySelectorAll("[data-language]")) {

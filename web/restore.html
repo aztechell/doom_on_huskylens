@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recovery · DOOM on HuskyLens</title>
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+  <link rel="stylesheet" href="./styles.css?v=130a">
+  <script type="module" src="./src/wad.js?v=130a"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <svg width="32" height="32" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M4 1h8v1h2v2h1v6h-2v2h-2v3H9v-3H8v3H7v-3H6v3H5v-3H3v-2H1V4h1V2h2ZM3 6v3h3V8h1V7H5V6ZM13 6h-2v1H9v1h1v1h3ZM7 9v2h2V9Z"/>
+      </svg>
+      <strong>DOOM <span>on HuskyLens</span></strong>
+    </a>
+    <button type="button" id="menu-toggle" aria-controls="sections" aria-expanded="false"><span lang="ru">Меню</span><span lang="en">Menu</span> ☰</button>
+    <nav id="sections">
+      <a data-page href="./"><span lang="en">Flash</span><span lang="ru">Прошивка</span></a>
+      <a data-page href="./wad.html"><span lang="en">Games</span><span lang="ru">Игры</span></a>
+      <a data-page href="./controls.html"><span lang="en">Controls</span><span lang="ru">Управление</span></a>
+      <span aria-current="page"><span lang="en">Recovery</span><span lang="ru">Восстановление</span></span>
+      <a class="mobile-git" href="https://github.com/aztechell/doom_on_huskylens">GitHub ↗︎</a>
+    </nav>
+    <div class="topbar-actions">
+      <a href="https://github.com/aztechell/doom_on_huskylens">GitHub ↗︎</a>
+      <div class="language-switch" role="group" aria-label="Language">
+        <button id="lang-en" type="button" data-language="en" aria-pressed="true">EN</button>
+        <span aria-hidden="true">/</span>
+        <button id="lang-ru" type="button" data-language="ru" aria-pressed="false">RU</button>
+      </div>
+    </div>
+  </header>
+  <main class="wad">
+    <section id="restore">
+    <h1 lang="ru">Как вернуть заводскую прошивку</h1>
+    <h1 lang="en">Restore the original firmware</h1>
+    <p lang="ru">Чтобы снова пользоваться функциями камеры, скачайте штатную прошивку SEN0305 и откройте инструкцию DFRobot для вашей системы. Сохраните важные данные перед записью.</p>
+    <p lang="en">To use the camera features again, download the SEN0305 firmware and follow DFRobot’s instructions for your system. Back up important data before flashing.</p>
+    <nav>
+      <a class="button button-primary" href="https://raw.githubusercontent.com/HuskyLens/HUSKYLENSUploader/master/HUSKYLENSWithModelV0.5.1bNorm.kfpkg">↓ V0.5.1b · .kfpkg</a>
+      <a href="https://wiki.dfrobot.com/sen0305/docs/22603"><span lang="ru">Инструкция DFRobot ↗︎</span><span lang="en">DFRobot guide ↗︎</span></a>
+    </nav>
+    <p lang="ru">В Windows закройте вкладку прошивальщика DOOM, запустите HuskyLens Uploader из инструкции DFRobot и через <strong>Select File</strong> выберите скачанный файл <code>.kfpkg</code>. Проверьте порт камеры и следуйте инструкции до завершения записи. Веб-прошивальщик DOOM принимает только версии игры.</p>
+    <p lang="en">On Windows, close the DOOM flasher tab and run HuskyLens Uploader from the DFRobot guide. Use <strong>Select File</strong> to open the downloaded <code>.kfpkg</code>. Check the camera port and follow the guide until flashing completes. The DOOM web flasher only installs game releases.</p>
+    <a class="back" href="./"><span lang="ru">← На главную</span><span lang="en">← Home</span></a>
+    </section>
+  </main>
+</body>
+</html>

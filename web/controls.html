@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Controls · DOOM on HuskyLens</title>
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+  <link rel="stylesheet" href="./styles.css?v=130a">
+  <script type="module" src="./src/wad.js?v=130a"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <svg width="32" height="32" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M4 1h8v1h2v2h1v6h-2v2h-2v3H9v-3H8v3H7v-3H6v3H5v-3H3v-2H1V4h1V2h2ZM3 6v3h3V8h1V7H5V6ZM13 6h-2v1H9v1h1v1h3ZM7 9v2h2V9Z"/>
+      </svg>
+      <strong>DOOM <span>on HuskyLens</span></strong>
+    </a>
+    <button type="button" id="menu-toggle" aria-controls="sections" aria-expanded="false"><span lang="ru">Меню</span><span lang="en">Menu</span> ☰</button>
+    <nav id="sections">
+      <a data-page href="./"><span lang="en">Flash</span><span lang="ru">Прошивка</span></a>
+      <a data-page href="./wad.html"><span lang="en">Games</span><span lang="ru">Игры</span></a>
+      <span aria-current="page"><span lang="en">Controls</span><span lang="ru">Управление</span></span>
+      <a data-page href="./restore.html"><span lang="en">Recovery</span><span lang="ru">Восстановление</span></a>
+      <a class="mobile-git" href="https://github.com/aztechell/doom_on_huskylens">GitHub ↗︎</a>
+    </nav>
+    <div class="topbar-actions">
+      <a href="https://github.com/aztechell/doom_on_huskylens">GitHub ↗︎</a>
+      <div class="language-switch" role="group" aria-label="Language">
+        <button id="lang-en" type="button" data-language="en" aria-pressed="true">EN</button>
+        <span aria-hidden="true">/</span>
+        <button id="lang-ru" type="button" data-language="ru" aria-pressed="false">RU</button>
+      </div>
+    </div>
+  </header>
+  <main class="wad">
+    <section id="controls">
+    <h1 lang="ru">Управление</h1>
+    <h1 lang="en">Controls</h1>
+    <svg class="diagram" viewBox="0 0 500 210" aria-hidden="true">
+      <rect x="45" y="81" width="410" height="124" rx="17" fill="#30302e" stroke="#575750" stroke-width="2"/>
+      <rect x="71" y="100" width="358" height="85" rx="4" fill="#111110"/>
+      <rect x="100" y="65" width="86" height="16" rx="4" fill="#99968f"/>
+      <path d="M111 66v14m11-14v14m11-14v14m11-14v14m11-14v14m11-14v14m11-14v14" stroke="#555" stroke-width="5"/>
+      <rect x="355" y="65" width="49" height="16" rx="4" fill="#ed6936"/>
+      <path d="M143 29v27m-6-7 6 7 6-7m231-20v27m-6-7 6 7 6-7M110 46H58l7-7m-7 7 7 7m111-7h52l-7-7m7 7-7 7" fill="none" stroke="currentColor" stroke-width="3"/>
+      <text x="59" y="22">LEFT</text><text x="143" y="22">OK</text>
+      <text x="228" y="22">RIGHT</text><text x="380" y="22">BACK</text>
+      <text x="250" y="151" fill="#bbb" letter-spacing="4">HUSKYLENS</text>
+    </svg>
+    <p lang="ru">Качните переключатель влево или вправо для LEFT и RIGHT. Нажатие на него — OK. Отдельная кнопка обучения — BACK.</p>
+    <p lang="en">Tilt the function switch for LEFT or RIGHT. Press it for OK. The separate learning button is BACK.</p>
+    <dl lang="ru">
+      <div><dt>Поворот</dt><dd>LEFT / RIGHT</dd></div>
+      <div><dt>Вперёд</dt><dd>Удерживайте OK</dd></div>
+      <div><dt>Назад</dt><dd>Быстро нажмите OK, затем нажмите ещё раз и держите</dd></div>
+      <div><dt>Огонь</dt><dd>BACK</dd></div>
+      <div><dt>Дверь или выключатель</dt><dd>Удерживая OK, нажмите BACK один раз</dd></div>
+      <div><dt>Прыжок</dt><dd>Удерживая OK, дважды нажмите BACK</dd></div>
+      <div><dt>Следующее оружие</dt><dd>Удерживайте BACK + RIGHT</dd></div>
+      <div><dt>Меню или возврат</dt><dd>Удерживайте BACK + OK</dd></div>
+      <div><dt>Выбор в меню</dt><dd>LEFT / RIGHT, затем OK</dd></div>
+    </dl>
+    <dl lang="en">
+      <div><dt>Turn</dt><dd>LEFT / RIGHT</dd></div>
+      <div><dt>Move forward</dt><dd>Hold OK</dd></div>
+      <div><dt>Move backward</dt><dd>Tap OK, then immediately press and hold OK</dd></div>
+      <div><dt>Fire</dt><dd>BACK</dd></div>
+      <div><dt>Door or switch</dt><dd>Hold OK and tap BACK once</dd></div>
+      <div><dt>Jump</dt><dd>Hold OK and double-tap BACK</dd></div>
+      <div><dt>Next weapon</dt><dd>Hold BACK + RIGHT</dd></div>
+      <div><dt>Menu or go back</dt><dd>Hold BACK + OK</dd></div>
+      <div><dt>Select in menus</dt><dd>LEFT / RIGHT, then OK</dd></div>
+    </dl>
+    <p lang="ru">Экран выбора игры гаснет через минуту бездействия. Нажмите любую кнопку, чтобы вернуть изображение.</p>
+    <p lang="en">The game picker sleeps after a minute of inactivity. Press any button to wake it.</p>
+    </section>
+  </main>
+</body>
+</html>

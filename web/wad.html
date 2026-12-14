@@ -6,8 +6,8 @@
   <title>WAD · DOOM on HuskyLens</title>
   <meta name="color-scheme" content="dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
-  <link rel="stylesheet" href="./styles.css?v=120b">
-  <script type="module" src="./src/wad.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=130a">
+  <script type="module" src="./src/wad.js?v=130a"></script>
 </head>
 <body>
   <header class="topbar">
@@ -17,6 +17,14 @@
       </svg>
       <strong>DOOM <span>on HuskyLens</span></strong>
     </a>
+    <button type="button" id="menu-toggle" aria-controls="sections" aria-expanded="false"><span lang="ru">Меню</span><span lang="en">Menu</span> ☰</button>
+    <nav id="sections">
+      <a data-page href="./"><span lang="en">Flash</span><span lang="ru">Прошивка</span></a>
+      <span aria-current="page"><span lang="en">Games</span><span lang="ru">Игры</span></span>
+      <a data-page href="./controls.html"><span lang="en">Controls</span><span lang="ru">Управление</span></a>
+      <a data-page href="./restore.html"><span lang="en">Recovery</span><span lang="ru">Восстановление</span></a>
+      <a class="mobile-git" href="https://github.com/aztechell/doom_on_huskylens">GitHub ↗︎</a>
+    </nav>
     <div class="topbar-actions">
       <a href="https://github.com/aztechell/doom_on_huskylens">GitHub ↗︎</a>
       <div class="language-switch" role="group" aria-label="Language">
@@ -27,7 +35,6 @@
     </div>
   </header>
   <main class="wad">
-    <a class="back" href="./"><span lang="ru">← К прошивке</span><span lang="en">← Back to flasher</span></a>
     <h1 lang="ru">Где взять WAD и куда его скопировать</h1>
     <h1 lang="en">Where to get a WAD and how to install it</h1>
     <p lang="ru">В прошивке есть движок. Для запуска нужен ещё один файл с уровнями и графикой (IWAD). Выберите один из двух вариантов.</p>
@@ -63,7 +70,6 @@
     └── FREEDOOM1.WAD</pre>
       <p lang="ru">Безопасно извлеките карту, вставьте её в выключенный HuskyLens и включите питание. Выберите игру в меню. Чтобы добавить другую игру, достаточно скопировать её WAD в <code>/DOOM/</code>. Повторно прошивать устройство не нужно.</p>
       <p lang="en">Safely eject the card, insert it with HuskyLens powered off, then switch it on and select a game. To add another game, copy its WAD into <code>/DOOM/</code>. No need to flash again.</p>
-      <a class="back" href="./"><span lang="ru">← К прошивке</span><span lang="en">← Back to flasher</span></a>
     </section>
   </main>
 </body>

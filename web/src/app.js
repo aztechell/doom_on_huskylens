@@ -1,3 +1,4 @@
+import { localizeMenu, protectFlash } from "./navigation.js";
 import {
   K210Flasher,
   MAX_FIRMWARE_SIZE,
@@ -19,7 +20,7 @@ const translations = {
     "installer.title": "Web flasher",
     "release.details": "File details",
     "device.title": "Connect HuskyLens",
-    "device.help": "Plug it into this computer over USB, then choose its serial port.",
+    "device.help": "Use desktop Chrome or Edge and a USB data cable. Select the SEN0305 port.",
     "device.none": "No device selected",
     "device.waiting": "Waiting for permission",
     "device.select": "Select device",
@@ -46,7 +47,7 @@ const translations = {
     "action.consent": "I understand this replaces the current HuskyLens firmware.",
     "action.flash": "Flash DOOM",
     "action.cancel": "Cancel",
-    "action.warning": "Do not disconnect USB or power while flashing.",
+    "action.warning": "Keep this tab open and USB connected until flashing finishes.",
     "stage.ready": "Ready",
     "stage.bootrom": "Connecting to HuskyLens",
     "stage.stub": "Starting programmer",
@@ -61,10 +62,7 @@ const translations = {
     "stages.done": "Done",
     "stages.doneHelp": "Restart HuskyLens",
     "next.title": "After flashing",
-    "next.copy": "Put a supported WAD in /DOOM/ on a FAT32 SD card, insert it, and restart HuskyLens.",
-    "next.wad": "Where to get WADs and how to copy them ↗︎",
-    "next.restore": "Restore original firmware ↗︎",
-    "next.link": "Installation and controls",
+    "next.copy": "Copy a WAD into /DOOM/ on a FAT32 microSD card. Power off, insert the card and restart. Select a game with LEFT or RIGHT and press OK.",
     "log.title": "Technical log",
     "log.expand": "Show",
     "log.collapse": "Hide",
@@ -95,7 +93,7 @@ const translations = {
     "installer.title": "Прошивка",
     "release.details": "О файле",
     "device.title": "Подключите HuskyLens",
-    "device.help": "Подключите модуль по USB и выберите его порт.",
+    "device.help": "В Chrome или Edge на компьютере подключите SEN0305 кабелем USB с передачей данных и выберите порт камеры.",
     "device.none": "Устройство не выбрано",
     "device.waiting": "Ожидание разрешения",
     "device.select": "Выбрать порт",
@@ -122,7 +120,7 @@ const translations = {
     "action.consent": "Я понимаю, что текущая прошивка HuskyLens будет заменена.",
     "action.flash": "Установить DOOM",
     "action.cancel": "Отмена",
-    "action.warning": "Не отключайте USB и питание во время прошивки.",
+    "action.warning": "Не закрывайте вкладку и не отключайте USB до конца записи.",
     "stage.ready": "Готов",
     "stage.bootrom": "Подключение к HuskyLens",
     "stage.stub": "Запуск программатора",
@@ -137,10 +135,7 @@ const translations = {
     "stages.done": "Готово",
     "stages.doneHelp": "Перезапуск HuskyLens",
     "next.title": "После прошивки",
-    "next.copy": "Запишите поддерживаемый WAD в /DOOM/ на FAT32 SD-карте, вставьте её и перезапустите HuskyLens.",
-    "next.wad": "Где взять WAD и куда скопировать ↗︎",
-    "next.restore": "Вернуть заводскую прошивку ↗︎",
-    "next.link": "Установка и управление",
+    "next.copy": "Скопируйте WAD в /DOOM/ на microSD с FAT32. Выключите камеру, вставьте карту и включите питание. Выберите игру кнопками LEFT или RIGHT и нажмите OK.",
     "log.title": "Технический журнал",
     "log.expand": "Показать",
     "log.collapse": "Скрыть",
@@ -235,9 +230,8 @@ function setLanguage(language, { announce = true } = {}) {
   state.language = language === "ru" ? "ru" : "en";
   setProtocolLanguage(state.language);
   document.documentElement.lang = state.language;
-  document.querySelector("#install-guide").href = "./install.html?lang=" + state.language;
-  document.querySelector("#restore-guide").href = "./install.html?lang=" + state.language + "#restore";
-  document.querySelector("#wad-guide").href = "./wad.html?lang=" + state.language;
+  localizeMenu(state.language);
+
   for (const element of document.querySelectorAll("[data-i18n]")) {
     element.textContent = t(element.dataset.i18n);
   }
@@ -495,6 +489,7 @@ async function loadIspStub() {
 async function startFlash() {
   if (!state.port || !state.firmware || !elements.consent.checked) return;
   state.flashing = true;
+  protectFlash(true);
   state.flashController = new AbortController();
   updateActions();
   setStatus("bootrom", 0.01);
@@ -516,6 +511,7 @@ async function startFlash() {
     renderStatus();
   } finally {
     state.flashing = false;
+    protectFlash(false);
     state.flashController = null;
     elements.consent.checked = false;
     updateActions();
