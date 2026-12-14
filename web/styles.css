@@ -136,3 +136,12 @@ html[lang=en] .wad [lang=ru], html[lang=ru] .wad [lang=en] {display:none}
 .wad dl,.wad pre {padding:16px; background:#21211f; font:15px/1.7 var(--mono)}
 .wad dt {min-width:185px; color:var(--muted)}
 .wad pre {border-left:3px solid var(--gold)}
+
+#controls dl div {display:grid; grid-template-columns:40% 1fr; gap:8px; padding:9px 0}
+#controls dl div + div {border-top:1px solid var(--line)}
+#controls dt {min-width:0}
+#controls, #restore {scroll-margin-top:18px}
+.wad a.back.button {display:inline-block}
+@media(max-width:540px) {
+  #controls dl div {grid-template-columns:1fr; gap:2px}
+}

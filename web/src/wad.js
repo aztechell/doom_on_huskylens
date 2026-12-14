@@ -7,7 +7,9 @@ function setLanguage(language) {
   for (const link of document.querySelectorAll('a.brand, a.back')) {
     link.href = "./?lang=" + lang;
   }
-  history.replaceState(null, "", "?lang=" + lang);
+  const games = document.querySelector("a.games");
+  if (games) games.href = "./wad.html?lang=" + lang;
+  history.replaceState(null, "", "?lang=" + lang + location.hash);
 }
 
 for (const button of document.querySelectorAll("[data-language]")) {

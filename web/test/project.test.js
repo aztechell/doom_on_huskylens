@@ -79,3 +79,14 @@ test("WAD guide links back to the flasher and covers every firmware IWAD", async
   assert.ok(names.length >= 6);
   for (const [, name] of names) assert.ok(guide.toUpperCase().includes(name), name);
 });
+
+test("installation and stock firmware links lead to the local bilingual guide", async () => {
+  const home = await readFile(new URL("index.html", root), "utf8");
+  const guide = await readFile(new URL("install.html", root), "utf8");
+  assert.ok(home.includes('href="./install.html"'));
+  assert.ok(home.includes('href="./install.html#restore"'));
+  for (const id of ["controls", "restore"]) assert.ok(guide.includes('id="' + id + '"'));
+  assert.ok(guide.includes("https://wiki.dfrobot.com/sen0305/docs/22603"));
+  assert.ok(guide.includes("HUSKYLENSWithModelV0.5.1bNorm.kfpkg"));
+  for (const lang of ["ru", "en"]) assert.ok(guide.includes('<dl lang="' + lang + '">'));
+});

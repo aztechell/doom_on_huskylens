@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installation &amp; controls · DOOM on HuskyLens</title>
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+  <link rel="stylesheet" href="./styles.css?v=120c">
+  <script type="module" src="./src/wad.js?v=120c"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <svg width="32" height="32" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path fill-rule="evenodd" d="M4 1h8v1h2v2h1v6h-2v2h-2v3H9v-3H8v3H7v-3H6v3H5v-3H3v-2H1V4h1V2h2ZM3 6v3h3V8h1V7H5V6ZM13 6h-2v1H9v1h1v1h3ZM7 9v2h2V9Z"/>
+      </svg>
+      <strong>DOOM <span>on HuskyLens</span></strong>
+    </a>
+    <div class="topbar-actions">
+      <a href="https://github.com/aztechell/doom_on_huskylens">GitHub ↗︎</a>
+      <div class="language-switch" role="group" aria-label="Language">
+        <button id="lang-en" type="button" data-language="en" aria-pressed="true">EN</button>
+        <span aria-hidden="true">/</span>
+        <button id="lang-ru" type="button" data-language="ru" aria-pressed="false">RU</button>
+      </div>
+    </div>
+  </header>
+  <main class="wad">
+    <a class="back" href="./"><span lang="ru">← К прошивке</span><span lang="en">← Back to flasher</span></a>
+    <h1 lang="ru">Установка и управление</h1>
+    <h1 lang="en">Installation and controls</h1>
+    <p lang="ru">Для оригинальной HuskyLens SEN0305 с чипом K210. Установка DOOM заменит прошивку камеры. Для HuskyLens 2 этот способ не подходит.</p>
+    <p lang="en">For the original HuskyLens SEN0305 with the K210 chip. Installing DOOM replaces the camera firmware. This guide does not apply to HuskyLens 2.</p>
+    <nav>
+      <a href="#controls"><span lang="ru">Кнопки ↓</span><span lang="en">Controls ↓</span></a>
+      <a href="#restore"><span lang="ru">Восстановление ↓</span><span lang="en">Restore firmware ↓</span></a>
+    </nav>
+    <section>
+    <h2 lang="ru">Как установить DOOM</h2>
+    <h2 lang="en">Install DOOM</h2>
+    <p lang="ru"><strong>1. Подготовьте microSD.</strong> На карте FAT32 создайте папку <code>/DOOM/</code> в корне и скопируйте туда распакованный WAD.</p>
+    <p lang="en"><strong>1. Prepare the microSD.</strong> Create <code>/DOOM/</code> at the root of a FAT32 card and copy an extracted WAD into it.</p>
+    <a class="games" href="./wad.html"><span lang="ru">Где взять WAD →</span><span lang="en">Get a WAD →</span></a>
+    <p lang="ru"><strong>2. Подключите камеру.</strong> Откройте прошивальщик в Chrome или Edge на компьютере. Подключите HuskyLens кабелем USB с передачей данных. Нажмите «Выбрать порт» и выберите порт камеры.</p>
+    <p lang="en"><strong>2. Connect the camera.</strong> Open the flasher in desktop Chrome or Edge. Connect HuskyLens with a USB data cable. Click “Select device” and choose its serial port.</p>
+    <p lang="ru"><strong>3. Запишите прошивку.</strong> Выберите версию, дождитесь проверки файла и подтвердите замену прошивки. Нажмите «Установить DOOM». Не отключайте USB и не закрывайте вкладку до завершения записи.</p>
+    <p lang="en"><strong>3. Flash DOOM.</strong> Choose a release, wait for verification and confirm firmware replacement. Click “Flash DOOM”. Keep USB connected and the tab open until flashing finishes.</p>
+    <p lang="ru"><strong>4. Запустите игру.</strong> После завершения отключите питание, вставьте карту и включите камеру. Выберите игру влево или вправо и нажмите OK. Если экран выбора погас через минуту, нажмите любую кнопку.</p>
+    <p lang="en"><strong>4. Start playing.</strong> After flashing, power off, insert the card and power on. Choose a game with LEFT or RIGHT and press OK. If the picker goes dark after a minute, press any button.</p>
+    <a class="back button button-primary" href="./"><span lang="ru">Открыть прошивальщик →</span><span lang="en">Open flasher →</span></a>
+    </section>
+    <section id="controls">
+    <h2 lang="ru">Управление</h2>
+    <h2 lang="en">Controls</h2>
+    <p lang="ru">Качните переключатель влево или вправо для LEFT и RIGHT. Нажатие на него — OK. Отдельная кнопка обучения — BACK.</p>
+    <p lang="en">Tilt the function switch for LEFT or RIGHT. Press it for OK. The separate learning button is BACK.</p>
+    <dl lang="ru">
+      <div><dt>Поворот</dt><dd>LEFT / RIGHT</dd></div>
+      <div><dt>Вперёд</dt><dd>Удерживайте OK</dd></div>
+      <div><dt>Назад</dt><dd>Быстро нажмите OK, затем нажмите ещё раз и держите</dd></div>
+      <div><dt>Огонь</dt><dd>BACK</dd></div>
+      <div><dt>Дверь или выключатель</dt><dd>Удерживая OK, нажмите BACK один раз</dd></div>
+      <div><dt>Прыжок</dt><dd>Удерживая OK, дважды нажмите BACK</dd></div>
+      <div><dt>Следующее оружие</dt><dd>Удерживайте BACK + RIGHT</dd></div>
+      <div><dt>Меню или возврат</dt><dd>Удерживайте BACK + OK</dd></div>
+      <div><dt>Выбор в меню</dt><dd>LEFT / RIGHT, затем OK</dd></div>
+    </dl>
+    <dl lang="en">
+      <div><dt>Turn</dt><dd>LEFT / RIGHT</dd></div>
+      <div><dt>Move forward</dt><dd>Hold OK</dd></div>
+      <div><dt>Move backward</dt><dd>Tap OK, then immediately press and hold OK</dd></div>
+      <div><dt>Fire</dt><dd>BACK</dd></div>
+      <div><dt>Door or switch</dt><dd>Hold OK and tap BACK once</dd></div>
+      <div><dt>Jump</dt><dd>Hold OK and double-tap BACK</dd></div>
+      <div><dt>Next weapon</dt><dd>Hold BACK + RIGHT</dd></div>
+      <div><dt>Menu or go back</dt><dd>Hold BACK + OK</dd></div>
+      <div><dt>Select in menus</dt><dd>LEFT / RIGHT, then OK</dd></div>
+    </dl>
+    </section>
+    <section id="restore">
+    <h2 lang="ru">Как вернуть заводскую прошивку</h2>
+    <h2 lang="en">Restore the original firmware</h2>
+    <p lang="ru">Чтобы снова пользоваться функциями камеры, скачайте штатную прошивку SEN0305 и откройте инструкцию DFRobot для вашей системы. Сохраните важные данные перед записью.</p>
+    <p lang="en">To use the camera features again, download the SEN0305 firmware and follow DFRobot’s instructions for your system. Back up important data before flashing.</p>
+    <nav>
+      <a class="button button-primary" href="https://raw.githubusercontent.com/HuskyLens/HUSKYLENSUploader/master/HUSKYLENSWithModelV0.5.1bNorm.kfpkg">↓ V0.5.1b · .kfpkg</a>
+      <a href="https://wiki.dfrobot.com/sen0305/docs/22603"><span lang="ru">Инструкция DFRobot ↗︎</span><span lang="en">DFRobot guide ↗︎</span></a>
+    </nav>
+    <p lang="ru">В Windows закройте вкладку прошивальщика DOOM, запустите HuskyLens Uploader из инструкции DFRobot и через <strong>Select File</strong> выберите скачанный файл <code>.kfpkg</code>. Проверьте порт камеры и следуйте инструкции до завершения записи. Веб-прошивальщик DOOM принимает только версии игры.</p>
+    <p lang="en">On Windows, close the DOOM flasher tab and run HuskyLens Uploader from the DFRobot guide. Use <strong>Select File</strong> to open the downloaded <code>.kfpkg</code>. Check the camera port and follow the guide until flashing completes. The DOOM web flasher only installs game releases.</p>
+    <a class="back" href="./"><span lang="ru">← На главную</span><span lang="en">← Home</span></a>
+    </section>
+  </main>
+</body>
+</html>
