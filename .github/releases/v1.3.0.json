@@ -1,0 +1,6 @@
+{
+  "version": "1.3.0",
+  "tag": "v1.3.0",
+  "title": "DOOM on HuskyLens v1.3.0",
+  "body": "## Smaller firmware and web flasher restart changes\n\n- Exclude the unused KPU driver and NNCase runtime. The local build shrank from 1.47 MB to about 524 KB, reducing serial traffic by roughly 64% at the same baud rate.\n- The web flasher releases DTR and RTS before requesting a reboot, waits 500 ms before closing the port and falls back to a normal-boot reset on BUSY.\n- If the board stays on the update screen after the flasher reports that writing is complete, reconnect power.\n\n## Verification\n\nHost tests and simulated Web Serial checks passed. Startup, automatic restart and transfer time have not been verified on a physical SEN0305 for this release.\n\n[Install on HuskyLens SEN0305](https://aztechell.github.io/doom_on_huskylens/) \u00b7 [Prepare a game on microSD](https://aztechell.github.io/doom_on_huskylens/wad.html) \u00b7 [Restore the original camera firmware](https://aztechell.github.io/doom_on_huskylens/restore.html)\n"
+}

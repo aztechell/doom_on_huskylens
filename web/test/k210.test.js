@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  K210Flasher,
+  Operation,
   IMAGE_OVERHEAD,
   FLASH_WRITE_CHUNK_SIZE,
   MAX_FIRMWARE_SIZE,
@@ -176,4 +178,39 @@ test("serial reader recovers from a buffer overrun", async () => {
   assert.deepEqual([...await transport.readFrame(1000)], [0xd2, 0xe0]);
   assert.equal(recoveries, 1);
   await transport.release();
+});
+
+test("BUSY is not a completed reboot", async () => {
+  let resets = 0;
+  assert.equal(await finishReboot({
+    transport: { async writeRaw() {} },
+    async readResponse() { return { reason: ResponseCode.BUSY }; },
+    async resetToNormalBoot() { resets++; },
+  }), "reset");
+  assert.equal(resets, 1);
+});
+
+test("normal boot signals precede D5 and the port stays open after ACK", async () => {
+  const events = [];
+  let input;
+  const port = {
+    async open() {},
+    async close() { events.push("close"); },
+    async setSignals({ dataTerminalReady, requestToSend }) {
+      events.push([dataTerminalReady, requestToSend]);
+    },
+    readable: new ReadableStream({ start(controller) { input = controller; } }),
+    writable: new WritableStream({
+      write(frame) {
+        const op = frame[1];
+        events.push(op);
+        if (op !== Operation.MEMORY_BOOT) {
+          input.enqueue(slipEncode(Uint8Array.of(op, ResponseCode.OK)));
+        }
+      },
+    }),
+  };
+  const flasher = new K210Flasher(port, { delay: async ms => { events.push(ms); } });
+  await flasher.flash(new Uint8Array(4096), new Uint8Array(1024));
+  assert.deepEqual(events.slice(-5), [[false, false], 100, Operation.FLASH_REBOOT, 500, "close"]);
 });

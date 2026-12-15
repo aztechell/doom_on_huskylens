@@ -6,7 +6,7 @@ import {
   setProtocolLanguage,
   sha256,
   validateFirmwareSize,
-} from "./k210.js";
+} from "./k210.js?v=d501";
 
 const EXPECTED_STUB_SHA256 = "da6305613ff9179afd439be1227ec877d583cde351afed604c7e053052f57cd7";
 const CATALOG_SCHEMA_VERSION = 1;
@@ -52,7 +52,7 @@ const translations = {
     "stage.bootrom": "Connecting to HuskyLens",
     "stage.stub": "Starting programmer",
     "stage.write": "Writing firmware",
-    "stage.done": "DOOM is installed",
+    "stage.done": "Write complete. If the camera did not restart, reconnect power.",
     "stages.device": "Device",
     "stages.deviceHelp": "Enter K210 BootROM",
     "stages.programmer": "Programmer",
@@ -125,7 +125,7 @@ const translations = {
     "stage.bootrom": "Подключение к HuskyLens",
     "stage.stub": "Запуск программатора",
     "stage.write": "Запись прошивки",
-    "stage.done": "DOOM установлен",
+    "stage.done": "Запись завершена. Если камера не перезапустилась, переподключите питание.",
     "stages.device": "Устройство",
     "stages.deviceHelp": "Вход в K210 BootROM",
     "stages.programmer": "Программатор",

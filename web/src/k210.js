@@ -503,7 +503,7 @@ export async function finishReboot({
   await transport.writeRaw(fixedCommand(Operation.FLASH_REBOOT));
   try {
     const response = await readResponse();
-    if (response.reason !== ResponseCode.OK && response.reason !== ResponseCode.BUSY) {
+    if (response.reason !== ResponseCode.OK) {
       throw new ProtocolError(protocolText("rebootCode", { reason: response.reason.toString(16) }));
     }
     return "command";
@@ -728,6 +728,9 @@ export class K210Flasher {
 
   async #reboot(signal) {
     this.log(protocolText("reboot"));
+    // Both ISP entry modes leave one control line asserted. Release
+    // the boot straps while the stub is still running, before D5.
+    await this.#setSignals(false, false);
     await finishReboot({
       transport: this.transport,
       readResponse: () => this.#readResponse(Operation.FLASH_REBOOT, 10000, signal),
@@ -735,5 +738,8 @@ export class K210Flasher {
       signal,
       onLog: (message, level) => this.log(message, level),
     });
+    // The ISP sends its ACK 10 ms before the SoC reset. Keep the
+    // serial driver from changing DTR/RTS during boot selection.
+    await this.delay(500);
   }
 }

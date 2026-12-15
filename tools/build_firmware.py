@@ -175,6 +175,11 @@ def stage_target(sdk: Path) -> Path:
     options = "".join(flag + "=1 " for flag in ("HK_TIMEDEMO", "HK_ROW_REFERENCE", "HK_SD_TRACE", "HK_AUTO_WAD")
                       if os.environ.get(flag) == "1")
     (stage / "project.cmake").write_text(
+        # The SDK links all drivers with --whole-archive. Its unused KPU
+        # driver pulls the NNCase runtime into this game-only image.
+        "get_target_property(doom_drivers kendryte SOURCES)\n"
+        "list(FILTER doom_drivers EXCLUDE REGEX \"(^|/)kpu[.]c$\")\n"
+        "set_property(TARGET kendryte PROPERTY SOURCES \"${doom_drivers}\")\n"
         "target_compile_definitions(${PROJECT_NAME} PRIVATE "
         "HUSKYLENS=1 NORMALUNIX=1 CMAP256=1 "
         "DOOMGENERIC_RESX=320 DOOMGENERIC_RESY=200 "
