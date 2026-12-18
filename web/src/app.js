@@ -25,23 +25,17 @@ const translations = {
     "device.waiting": "Waiting for permission",
     "device.select": "Select device",
     "device.selectAnother": "Change device",
-    "release.title": "Choose a version",
-    "release.help": "Firmware comes from verified releases and must fit before the reserved settings area.",
+    "release.title": "Latest firmware",
     "release.loadingCatalog": "Loading available releases…",
-    "release.none": "No installable release is available yet.",
-    "release.choose": "Choose a release",
+    "release.none": "No stable release available.",
     "release.loading": "Downloading and checking firmware…",
     "release.ready": "Firmware verified and ready.",
     "release.error": "Firmware could not be prepared: {error}",
     "release.catalogError": "Release catalog is unavailable: {error}",
-    "release.stable": "stable",
-    "release.prerelease": "preview",
-    "release.version": "Version",
     "release.published": "Published",
     "release.size": "Download",
     "release.sha": "SHA-256",
     "release.notes": "Release notes",
-    "release.unselected": "Select a version to continue.",
     "action.title": "Flash and play",
     "action.help": "Review the warning, start flashing, and keep the cable connected until completion.",
     "action.consent": "I understand this replaces the current HuskyLens firmware.",
@@ -98,23 +92,17 @@ const translations = {
     "device.waiting": "Ожидание разрешения",
     "device.select": "Выбрать порт",
     "device.selectAnother": "Сменить порт",
-    "release.title": "Выберите версию",
-    "release.help": "Прошивка загружается из проверенных релизов и не затрагивает защищённую область настроек.",
+    "release.title": "Последняя прошивка",
     "release.loadingCatalog": "Загрузка доступных релизов…",
-    "release.none": "Пока нет релиза, готового к установке.",
-    "release.choose": "Выберите релиз",
+    "release.none": "Стабильная версия недоступна.",
     "release.loading": "Загрузка и проверка прошивки…",
     "release.ready": "Прошивка проверена и готова.",
     "release.error": "Не удалось подготовить прошивку: {error}",
     "release.catalogError": "Каталог релизов недоступен: {error}",
-    "release.stable": "стабильный",
-    "release.prerelease": "предварительный",
-    "release.version": "Версия",
     "release.published": "Опубликован",
     "release.size": "Размер",
     "release.sha": "SHA-256",
     "release.notes": "Описание релиза",
-    "release.unselected": "Выберите версию, чтобы продолжить.",
     "action.title": "Прошейте и играйте",
     "action.help": "Прочитайте предупреждение, запустите прошивку и не отключайте кабель до завершения.",
     "action.consent": "Я понимаю, что текущая прошивка HuskyLens будет заменена.",
@@ -166,7 +154,6 @@ const elements = {
   connectButton: document.querySelector("#connect-button"),
   deviceName: document.querySelector("#device-name"),
   deviceMeta: document.querySelector("#device-meta"),
-  releaseSelect: document.querySelector("#release-select"),
   releaseState: document.querySelector("#release-state"),
   releaseTag: document.querySelector("#release-tag"),
   releasePublished: document.querySelector("#release-published"),
@@ -190,13 +177,11 @@ const state = {
   language: "en",
   supported: false,
   port: null,
-  catalog: [],
   catalogLoaded: false,
   releaseError: null,
   release: null,
   firmware: null,
   loadingFirmware: false,
-  downloadController: null,
   flashing: false,
   flashController: null,
   currentStage: "ready",
@@ -243,7 +228,6 @@ function setLanguage(language, { announce = true } = {}) {
   }
   renderBrowserState();
   renderDeviceState();
-  renderReleaseOptions();
   renderReleaseState();
   renderStatus();
   if (announce) log(state.language === "ru" ? "Язык изменён на русский" : "Language changed to English");
@@ -293,27 +277,6 @@ function renderDeviceState() {
   }
 }
 
-function releaseLabel(release) {
-  const channel = t(release.prerelease ? "release.prerelease" : "release.stable");
-  return `${release.tag} · ${channel}`;
-}
-
-function renderReleaseOptions() {
-  const selected = state.release?.tag ?? elements.releaseSelect.value;
-  elements.releaseSelect.replaceChildren();
-  const placeholder = document.createElement("option");
-  placeholder.value = "";
-  placeholder.textContent = state.catalog.length ? t("release.choose") : t("release.none");
-  elements.releaseSelect.append(placeholder);
-  for (const release of state.catalog) {
-    const option = document.createElement("option");
-    option.value = release.tag;
-    option.textContent = releaseLabel(release);
-    elements.releaseSelect.append(option);
-  }
-  elements.releaseSelect.value = state.catalog.some((release) => release.tag === selected) ? selected : "";
-}
-
 function renderReleaseState() {
   const release = state.release;
   const ready = Boolean(release && state.firmware);
@@ -322,9 +285,8 @@ function renderReleaseState() {
   else if (state.loadingFirmware) elements.releaseState.textContent = t("release.loading");
   else if (ready) elements.releaseState.textContent = t("release.ready");
   else if (!state.catalogLoaded) elements.releaseState.textContent = t("release.loadingCatalog");
-  else if (!state.catalog.length) elements.releaseState.textContent = t("release.none");
-  else elements.releaseState.textContent = t("release.unselected");
-  elements.releaseState.classList.toggle("is-error", Boolean(state.releaseError) || (state.catalogLoaded && !state.catalog.length));
+  else elements.releaseState.textContent = t("release.none");
+  elements.releaseState.classList.toggle("is-error", Boolean(state.releaseError) || (state.catalogLoaded && !release));
 
   elements.releaseTag.textContent = release?.tag ?? "—";
   elements.releasePublished.textContent = release ? formatDate(release.publishedAt) : "—";
@@ -370,7 +332,6 @@ function updateActions() {
   const ready = Boolean(state.port && state.firmware && elements.consent.checked);
   elements.flashButton.disabled = !ready || state.flashing || state.loadingFirmware;
   elements.connectButton.disabled = state.flashing || !state.supported;
-  elements.releaseSelect.disabled = state.flashing || !state.catalog.length;
   elements.consent.disabled = !state.supported || state.flashing || state.loadingFirmware || !state.firmware;
   elements.cancelButton.hidden = !state.flashing;
 }
@@ -407,44 +368,25 @@ async function loadCatalog() {
   try {
     const response = await fetch("./releases.json", { cache: "no-store" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    state.catalog = assertCatalog(await response.json());
+    const releases = assertCatalog(await response.json());
     state.catalogLoaded = true;
-    state.releaseError = null;
-    renderReleaseOptions();
-    log(t("log.catalogLoaded", { count: state.catalog.length }), "success");
-    const preferred = state.catalog.find((release) => !release.prerelease) ?? state.catalog[0];
-    if (preferred) {
-      elements.releaseSelect.value = preferred.tag;
-      await selectRelease(preferred.tag);
-    } else {
-      renderReleaseState();
-    }
+    log(t("log.catalogLoaded", { count: releases.length }), "success");
+    state.release = releases
+      .filter(release => release.prerelease === false)
+      .sort((a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0))[0] ?? null;
+    if (state.release) await prepareRelease();
+    else renderReleaseState();
   } catch (error) {
-    state.catalog = [];
     state.catalogLoaded = true;
     state.releaseError = t("release.catalogError", { error: error.message });
-    renderReleaseOptions();
     renderReleaseState();
     log(state.releaseError, "error");
   }
   updateActions();
 }
 
-async function selectRelease(tag) {
-  state.downloadController?.abort();
+async function prepareRelease() {
   elements.consent.checked = false;
-  state.releaseError = null;
-  state.firmware = null;
-  state.release = state.catalog.find((release) => release.tag === tag) ?? null;
-  if (!state.release) {
-    state.loadingFirmware = false;
-    renderReleaseState();
-    updateActions();
-    return;
-  }
-
-  const controller = new AbortController();
-  state.downloadController = controller;
   state.loadingFirmware = true;
   renderReleaseState();
   updateActions();
@@ -452,25 +394,20 @@ async function selectRelease(tag) {
   try {
     const validation = validateFirmwareSize(state.release.asset.size);
     if (!validation.valid) throw new Error(validation.message);
-    const response = await fetch(state.release.asset.url, { cache: "force-cache", signal: controller.signal });
+    const response = await fetch(state.release.asset.url, { cache: "force-cache" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const firmware = new Uint8Array(await response.arrayBuffer());
     if (firmware.length !== state.release.asset.size) throw new Error("download size does not match release metadata");
     const digest = bytesToHex(await sha256(firmware));
     if (digest !== state.release.asset.sha256) throw new Error("SHA-256 does not match release metadata");
-    if (state.downloadController !== controller) return;
     state.firmware = firmware;
     log(t("log.releaseChecked", { tag: state.release.tag, hash: digest }), "success");
   } catch (error) {
-    if (error.name === "AbortError") return;
-    if (state.downloadController === controller) setReleaseError("release.error", error.message);
+    setReleaseError("release.error", error.message);
   } finally {
-    if (state.downloadController === controller) {
-      state.downloadController = null;
-      state.loadingFirmware = false;
-      renderReleaseState();
-      updateActions();
-    }
+    state.loadingFirmware = false;
+    renderReleaseState();
+    updateActions();
   }
 }
 
@@ -543,7 +480,6 @@ for (const button of elements.languageButtons) {
   button.addEventListener("click", () => setLanguage(button.dataset.language));
 }
 elements.connectButton.addEventListener("click", selectDevice);
-elements.releaseSelect.addEventListener("change", (event) => selectRelease(event.target.value));
 elements.consent.addEventListener("change", updateActions);
 elements.flashButton.addEventListener("click", startFlash);
 elements.cancelButton.addEventListener("click", () => state.flashController?.abort());

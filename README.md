@@ -98,11 +98,11 @@ from this project's GitHub Releases — you do not need to download or select a
 `.bin` file yourself.
 
 1. Connect the HuskyLens over USB.
-2. Choose a firmware release and wait for its SHA-256 check to complete.
+2. Wait for the latest stable firmware to download and pass its SHA-256 check.
 3. Select the serial port and confirm that the current firmware may be replaced.
 4. Start flashing and keep USB power connected until the device restarts.
 
-The flasher runs locally in your browser. The selected release is verified
+The flasher runs locally in your browser. The latest stable release is verified
 before Web Serial is allowed to write it. Desktop Chrome and Edge are the
 supported browsers for this installer; other browsers are not part of the
 tested release path.

@@ -16,7 +16,9 @@ test("site uses a strict same-origin runtime policy", async () => {
 test("release selector replaces local firmware file input", async () => {
   const html = await readFile(new URL("index.html", root), "utf8");
   const app = await readFile(new URL("src/app.js", root), "utf8");
-  assert.match(html, /id="release-select"/);
+  assert.doesNotMatch(html, /<select|release-select/);
+  assert.match(html, /id="release-tag"/);
+  assert.match(app, /release.prerelease === false/);
   assert.doesNotMatch(html, /type="file"|firmware-file|file-drop/);
   assert.match(app, /fetch\("\.\/releases\.json"/);
   assert.match(app, /digest !== state\.release\.asset\.sha256/);

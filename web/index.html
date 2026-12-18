@@ -9,7 +9,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
   <meta property="og:type" content="website">
   <meta property="og:title" content="DOOM on HuskyLens — Web Flasher">
-  <meta property="og:description" content="Pick a release, connect HuskyLens, and flash. No SDK or terminal required.">
+  <meta property="og:description" content="Flash the latest stable release on HuskyLens. No SDK or terminal required.">
   <meta property="og:url" content="https://aztechell.github.io/doom_on_huskylens/">
   <meta property="og:image" content="https://aztechell.github.io/doom_on_huskylens/assets/social-preview.png">
   <meta property="og:image:alt" content="DOOM on HuskyLens web flasher">
@@ -20,10 +20,10 @@
   <title>DOOM on HuskyLens — Web Flasher</title>
   <link rel="icon" type="image/png" href="./assets/doom_on_huskylens_loading_320x240.png">
   <link rel="apple-touch-icon" href="./assets/doom_on_huskylens_loading_320x240.png">
-  <link rel="stylesheet" href="./styles.css?v=unslop3">
-  <script type="module" src="./src/app.js?v=d501"></script>
+  <link rel="stylesheet" href="./styles.css?v=a131">
+  <script type="module" src="./src/app.js?v=a131"></script>
 </head>
-<body>
+<body class="flasher">
   <header class="topbar">
     <a class="brand" href="#installer" data-i18n-aria-label="brand.label">
       <svg width="32" height="32" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -90,24 +90,18 @@
             </div>
           </section>
 
-          <section class="step-card" aria-labelledby="release-title">
+          <section class="step-card latest" aria-labelledby="release-title">
             <div class="step-heading">
               <span class="step-number">02</span>
               <div>
-                <h3 id="release-title" data-i18n="release.title">Choose a version</h3>
-                </div>
-            </div>
-            <label class="sr" for="release-select" data-i18n="release.version">Version</label>
-            <div class="select-wrap">
-              <select id="release-select" disabled>
-                <option value="" data-i18n="release.loadingCatalog">Loading available releases…</option>
-              </select>
+                <h3 id="release-title" data-i18n="release.title">Latest firmware</h3>
+              </div>
+              <strong id="release-tag">—</strong>
             </div>
             <p class="validation is-loading" id="release-state" role="status" aria-live="polite" data-i18n="release.loadingCatalog">Loading available releases…</p>
             <div class="metadata">
             <details><summary data-i18n="release.details">File details</summary>
             <dl class="release-facts">
-              <div><dt data-i18n="release.version">Version</dt><dd id="release-tag">—</dd></div>
               <div><dt data-i18n="release.published">Published</dt><dd id="release-published">—</dd></div>
               <div><dt data-i18n="release.size">Download</dt><dd id="release-size">—</dd></div>
               <div class="hash-row"><dt data-i18n="release.sha">SHA-256</dt><dd id="release-hash">—</dd></div>
